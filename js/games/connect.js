@@ -17,7 +17,7 @@ const connectGame = {
 
   includeUpper: true,
   includeLower: true,
-  includeNumbers: false,
+  includeNumbers: true,
 
   cols: 7,
   rows: 6,

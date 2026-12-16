@@ -77,8 +77,8 @@ const treatGame = {
   },
 
   getRandomLetter(exclude = null) {
-    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(c => c !== exclude);
-    return letters[Math.floor(Math.random() * letters.length)];
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('').filter(c => c !== exclude);
+    return chars[Math.floor(Math.random() * chars.length)];
   },
 
   setupKnock() {
@@ -89,10 +89,11 @@ const treatGame = {
     this.knockKey = this.getRandomLetter();
     this.knockerLetterEl.textContent = this.knockKey;
 
+    const kind = isNaN(this.knockKey) ? 'letter' : 'number';
     this.titleEl.textContent = 'Knock on the Door! 🚪';
-    this.subtitleEl.textContent = `Press or tap the letter [ ${this.knockKey} ] to knock!`;
+    this.subtitleEl.textContent = `Press or tap the ${kind} [ ${this.knockKey} ] to knock!`;
 
-    sound.speak(`Knock on the door! Find letter ${this.knockKey}!`, true);
+    sound.speak(`Knock on the door! Find ${kind} ${this.knockKey}!`, true);
   },
 
   setupTreat() {
@@ -113,10 +114,11 @@ const treatGame = {
     }
     this.targetBadgeEl.textContent = this.treatKey;
 
+    const kind = isNaN(this.treatKey) ? 'letter' : 'number';
     this.titleEl.textContent = 'Trick or Treat! 🍬';
     this.subtitleEl.textContent = `${this.currentCharacter.name} has a ${this.currentCandy.name}! Press [ ${this.treatKey} ]!`;
 
-    sound.speak(`${this.currentCharacter.greeting} Press letter ${this.treatKey} to collect your ${this.currentCandy.name}!`, true);
+    sound.speak(`${this.currentCharacter.greeting} Press ${kind} ${this.treatKey} to collect your ${this.currentCandy.name}!`, true);
   },
 
   handleAction(key) {

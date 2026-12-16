@@ -12,7 +12,7 @@
 
       includeUpper: true,
       includeLower: true,
-      includeNumbers: false,
+      includeNumbers: true,
 
       selectedChar: '🐰',
       cols: 6,
@@ -83,20 +83,68 @@
         this.gridEl.innerHTML = '';
         this.tiles = [];
 
-        const pool = [...this.getPool()];
-        for (let i = pool.length - 1; i > 0; i--) {
+        const rawPool = [...this.getPool()];
+        for (let i = rawPool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
+          [rawPool[i], rawPool[j]] = [rawPool[j], rawPool[i]];
         }
 
-        let charIdx = 0;
+        // Deduplicate case-insensitively so e.g. 'A' and 'a' never both appear on the grid
+        const uniquePool = [];
+        const seenLower = new Set();
+        for (const ch of rawPool) {
+          const lower = ch.toLowerCase();
+          if (!seenLower.has(lower)) {
+            seenLower.add(lower);
+            uniquePool.push(ch);
+          }
+        }
+
+        const totalCells = this.rows * this.cols;
+        const gridChars = Array.from({ length: this.rows }, () => Array(this.cols).fill(''));
+
+        if (uniquePool.length >= totalCells) {
+          let idx = 0;
+          for (let r = 0; r < this.rows; r++) {
+            for (let c = 0; c < this.cols; c++) {
+              gridChars[r][c] = uniquePool[idx++];
+            }
+          }
+        } else {
+          // Only possible when 123-only (10 digits for 24 tiles): ensure no cell has duplicate adjacent choices
+          let charIdx = 0;
+          for (let r = 0; r < this.rows; r++) {
+            for (let c = 0; c < this.cols; c++) {
+              const forbidden = new Set();
+              for (let dr = -2; dr <= 0; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  const nr = r + dr;
+                  const nc = c + dc;
+                  if (nr >= 0 && nc >= 0 && nc < this.cols && (nr < r || nc < c) && Math.abs(dr) + Math.abs(dc) <= 2) {
+                    forbidden.add(gridChars[nr][nc].toLowerCase());
+                  }
+                }
+              }
+              let chosen = uniquePool[charIdx % uniquePool.length];
+              for (let tries = 0; tries < uniquePool.length; tries++) {
+                const candidate = uniquePool[(charIdx + tries) % uniquePool.length];
+                if (!forbidden.has(candidate.toLowerCase())) {
+                  chosen = candidate;
+                  charIdx = charIdx + tries + 1;
+                  break;
+                }
+              }
+              gridChars[r][c] = chosen;
+            }
+          }
+        }
+
         for (let r = 0; r < this.rows; r++) {
           for (let c = 0; c < this.cols; c++) {
             const isStart = (r === 3 && c === 0);
             const isCastle = (r === 0 && c === 5);
 
-            const char = pool[charIdx % pool.length];
-            charIdx++;
+            const char = gridChars[r][c];
 
             const tileEl = document.createElement('div');
             tileEl.className = 'quest-tile';

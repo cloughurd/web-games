@@ -218,7 +218,7 @@ const grinchGame = {
 
   includeUpper: true,
   includeLower: true,
-  includeNumbers: false,
+  includeNumbers: true,
 
   currentRoomIndex: 0,
   items: [],

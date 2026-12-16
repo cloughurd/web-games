@@ -23,7 +23,7 @@ const chimneyGame = {
 
   includeUpper: true,
   includeLower: true,
-  includeNumbers: false,
+  includeNumbers: true,
 
   streetIndex: 0,
   houses: [],

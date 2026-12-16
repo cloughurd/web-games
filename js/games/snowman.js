@@ -33,7 +33,7 @@ const snowmanGame = {
 
   includeUpper: true,
   includeLower: true,
-  includeNumbers: false,
+  includeNumbers: true,
 
   parts: [],
   outfitTheme: 'red',

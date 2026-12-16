@@ -16,7 +16,7 @@
 
       includeUpper: true,
       includeLower: true,
-      includeNumbers: false,
+      includeNumbers: true,
 
       currentPicIndex: 0,
       customImageSrc: null,
@@ -217,10 +217,20 @@
           this.pictureEl.innerHTML = pic.svg;
         }
 
-        const pool = [...this.getPool()];
-        for (let i = pool.length - 1; i > 0; i--) {
+        const rawPool = [...this.getPool()];
+        for (let i = rawPool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
+          [rawPool[i], rawPool[j]] = [rawPool[j], rawPool[i]];
+        }
+
+        const pool = [];
+        const seenLower = new Set();
+        for (const ch of rawPool) {
+          const lower = ch.toLowerCase();
+          if (!seenLower.has(lower)) {
+            seenLower.add(lower);
+            pool.push(ch);
+          }
         }
 
         const chosenChars = [];

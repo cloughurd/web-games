@@ -95,7 +95,7 @@ const treeGame = {
 
   includeUpper: true,
   includeLower: true,
-  includeNumbers: false,
+  includeNumbers: true,
 
   currentStyleIndex: 0,
   currentStyle: null,

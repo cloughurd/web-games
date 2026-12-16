@@ -10,7 +10,7 @@
 
       includeUpper: true,
       includeLower: true, // Mixed case enabled by default
-      includeNumbers: false, // Can be toggled on/off
+      includeNumbers: true, // Included by default; can be toggled on/off
 
       speedIndex: 1, // Default Normal speed
       speeds: [

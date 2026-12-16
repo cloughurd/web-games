@@ -129,9 +129,9 @@ const carverGame = {
     this.titleEl.textContent = `Carve: ${this.currentFace.name}`;
     this.subtitleEl.textContent = this.currentFace.subtitle;
 
-    // Pick distinct letters for each feature
-    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-    const shuffled = alphabet.sort(() => Math.random() - 0.5);
+    // Pick distinct letters or numbers for each feature
+    const pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('');
+    const shuffled = pool.sort(() => Math.random() - 0.5);
 
     this.activeLetters = this.currentFace.features.map((feat, idx) => ({
       featureId: feat.id,
@@ -144,7 +144,7 @@ const carverGame = {
     }));
 
     this.render();
-    sound.speak(`Let's carve a ${this.currentFace.name}! Press a letter to carve!`, true);
+    sound.speak(`Let's carve a ${this.currentFace.name}! Press a letter or number to carve!`, true);
   },
 
   render() {
