@@ -199,14 +199,16 @@ const snowmanGame = {
     return `<circle cx="${part.bx}" cy="${part.by}" r="22" class="snowman-slot-outline"/>`;
   },
 
-  render() {
+  render(newlyBuilt = null) {
     this.partsGroupEl.innerHTML = '';
 
     // 1. Render built parts in proper layering order
     this.parts.forEach(part => {
       if (!part.built) return;
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.setAttribute('class', 'snowman-part-placed');
+      if (part === newlyBuilt) {
+        g.setAttribute('class', 'snowman-part-placed');
+      }
       g.innerHTML = this.getPartSvg(part.id);
       this.partsGroupEl.appendChild(g);
     });
@@ -259,22 +261,22 @@ const snowmanGame = {
 
       const phase = this.getCurrentPhase();
       if (this.parts.every(p => p.built)) {
-        this.onComplete();
+        this.onComplete(match);
       } else if (phase < 3) {
         this.subtitleEl.textContent = `Great! Next up: ${this.parts[phase].label}!`;
-        this.render();
+        this.render(match);
       } else {
         this.subtitleEl.textContent = 'Dress your snowman in any order! 🧣🎩🥕';
-        this.render();
+        this.render(match);
       }
     } else {
       sound.playBoop();
     }
   },
 
-  onComplete() {
+  onComplete(lastPart = null) {
     this.isComplete = true;
-    this.render();
+    this.render(lastPart);
     this.stageEl.classList.add('dancing');
     this.titleEl.textContent = 'Frosty Came to Life! ⛄✨';
     this.subtitleEl.textContent = 'Pick a scarf & hat color or build another snowman!';

@@ -266,7 +266,7 @@ const treeGame = {
     return this.ornaments.every(o => o.hung);
   },
 
-  renderOrnaments() {
+  renderOrnaments(newlyHung = null) {
     this.ornamentsGroupEl.innerHTML = '';
 
     // Render 7 branch ornaments / hooks
@@ -276,7 +276,9 @@ const treeGame = {
 
       if (item.hung) {
         const inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        inner.setAttribute('class', 'tree-ornament-placed');
+        if (item === newlyHung) {
+          inner.setAttribute('class', 'tree-ornament-placed');
+        }
         inner.innerHTML = this.getOrnamentSvg(item.kind);
         g.appendChild(inner);
       } else {
@@ -297,7 +299,7 @@ const treeGame = {
 
     if (this.topper.hung) {
       const starG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      starG.setAttribute('class', 'tree-ornament-placed tree-star-glow');
+      starG.setAttribute('class', this.topper === newlyHung ? 'tree-ornament-placed tree-star-glow' : 'tree-star-glow');
       starG.innerHTML = `
         <polygon points="0,-28 8,-10 28,-8 13,5 17,24 0,14 -17,24 -13,5 -28,-8 -8,-10"
           fill="#facc15" stroke="#fef08a" stroke-width="2.5" stroke-linejoin="round"/>
@@ -355,7 +357,7 @@ const treeGame = {
       if (this.topper.char.toLowerCase() === keyLower) {
         this.topper.hung = true;
         this.isComplete = true;
-        this.renderOrnaments();
+        this.renderOrnaments(this.topper);
         this.stageEl.classList.add('lit-up');
         this.titleEl.textContent = `${this.currentStyle.name} is Lit Up! ✨`;
         this.subtitleEl.textContent = 'Pick your favorite fairy light colors below!';
@@ -382,7 +384,7 @@ const treeGame = {
       if (this.allOrnamentsHung()) {
         this.subtitleEl.textContent = `Now press [ ${this.topper.char} ] to place the glowing Star Topper! ⭐`;
       }
-      this.renderOrnaments();
+      this.renderOrnaments(match);
     } else {
       sound.playBoop();
     }
