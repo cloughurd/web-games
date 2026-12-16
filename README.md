@@ -8,6 +8,9 @@ Playable on any modern computer, iPad, or tablet with zero setup or build tools 
 
 ## 🎮 Games Included
 
+The home screen is organized into three collections — **🎈 Classic**, **🎃 Halloween**, and **🎄 Christmas** — with quick tabs to switch between them.
+
+### 🎈 Classic Games
 1. **🫧 Bubble Pop**
    - Pop falling bubbles containing letters or numbers before they reach the ground.
    - Independent toggles for uppercase (`ABC`), lowercase (`abc`), and digits (`123`).
@@ -33,6 +36,8 @@ Playable on any modern computer, iPad, or tablet with zero setup or build tools 
 8. **👀 Sight Words**
    - Listen to the word spoken aloud and click the matching card with the mouse.
    - Designed to practice mouse coordination, listening, and early word recognition.
+
+### 🎃 Halloween Games
 9. **🎃 Pumpkin Carver**
    - Carve friendly jack-o'-lanterns! Dotted lines with letters in the center show where to cut eyes, nose, and mouth.
    - Letters can be typed on the keyboard or clicked/tapped directly on the pumpkin or on-screen keypad.
@@ -41,6 +46,27 @@ Playable on any modern computer, iPad, or tablet with zero setup or build tools 
     - Approach spooky Halloween porches! Press the letter on the door knocker to knock.
     - Friendly Halloween visitors (Boo the Ghost, Skelly the Skeleton, Wendy the Witch, Pumpkin Pup, etc.) open the door and offer treats (Chocolates, Lollipops, Chewy Taffy, Candy Corn, Donuts, Cupcakes, Bat Cookies) when you press the matching treat letter!
     - Collect treats into your pumpkin bucket!
+
+### 🎄 Christmas Games
+11. **🎁 Present Unwrap**
+    - Unwrap 12 festive gift-paper tiles by typing matching letters or numbers (with `ABC`, `abc`, and `123` toggles) to reveal hidden Christmas illustrations (Santa's Sleigh, Cozy Christmas Tree, Happy Snowman, Gingerbread House, Rudolph the Reindeer, North Pole Toy Train).
+    - Includes a **`📷 My Photo`** button so parents can wrap a family photo or surprise picture!
+12. **💚 Sneaky Grinch**
+    - Press the letter or number on Christmas toys and decorations around 3 cozy holiday rooms (Whoville Living Room, Santa's Toy Parlor, Christmas Eve Den) to send the animated Grinch tiptoeing over to stuff them into his visibly growing burlap sack!
+    - Supports rapid key queuing and finishes each room with his heart growing three sizes!
+13. **🎄 Tree Decorator**
+    - Hang colorful ornaments on glowing branch hooks across 4 Christmas tree styles (Classic Pine, Snowy Alpine Fir, Whoville Swoopy Tree, Magic Frost Pine) by pressing letters or numbers.
+    - Place the glowing Star Topper to light up twinkling fairy lights and switch between 4 light color themes (Gold ✨, Rainbow 🌈, Frosty ❄️, Candy 🍬)!
+14. **🎅 Santa's Chimney Drop**
+    - Fly Santa's sleigh over snowy rooftops and press each chimney's letter or number (or tap the house) to drop a present down and light up the windows!
+    - Supports rapid key queuing across multiple snowy streets!
+15. **⛄ Build a Snowman**
+    - Press matching keys or tap dotted shapes to stack snowballs, add coal eyes and a carrot nose, wrap a cozy scarf, attach stick arms with mittens, and place a top hat — then watch Frosty come to life and dance!
+    - Includes 4 selectable scarf & hat color themes (Red ❤️, Blue 💙, Purple 💜, Green 💚).
+16. **🍪 Santa's Cookie Count**
+    - Holiday addition game (sums $\le 9$) with plates of gingerbread cookies, peppermint candies, cupcakes, and hot cocoa for Santa!
+17. **🦌 Reindeer Express**
+    - Choose your North Pole guide (🦌 Rudolph, 🎅 Santa, 🧝 Elf, 🐧 Penguin) and hop across the snowy grid collecting bells and treats to reach Santa's Workshop!
 
 ---
 

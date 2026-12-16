@@ -3,7 +3,43 @@
    ========================================================== */
 const state = {
   stars: parseInt(localStorage.getItem('kid_arcade_stars') || '0', 10),
-  currentGame: null // 'bubbles', 'math', 'suds', 'map', 'connect', 'phonics', 'caterpillar', 'sight', or null (menu)
+  currentGame: null, // active game id or null (menu)
+  activeCategory: null // 'classic', 'halloween', 'christmas', or null (3-tile hub)
+};
+
+const CATEGORY_META = {
+  classic: {
+    title: '🎈 Classic Games',
+    subtitle: 'Everyday favorites for letters, numbers, reading & fun!'
+  },
+  halloween: {
+    title: '🎃 Halloween Games',
+    subtitle: 'Spooky-cute pumpkin carving and trick-or-treating!'
+  },
+  christmas: {
+    title: '🎄 Christmas Games',
+    subtitle: 'Festive holiday games with presents, the Grinch, Santa & snowmen!'
+  }
+};
+
+const GAME_CATEGORY = {
+  bubbles: 'classic',
+  math: 'classic',
+  suds: 'classic',
+  map: 'classic',
+  connect: 'classic',
+  phonics: 'classic',
+  caterpillar: 'classic',
+  sight: 'classic',
+  carver: 'halloween',
+  treat: 'halloween',
+  presents: 'christmas',
+  grinch: 'christmas',
+  tree: 'christmas',
+  chimney: 'christmas',
+  snowman: 'christmas',
+  cookies: 'christmas',
+  reindeer: 'christmas'
 };
 
 const dom = {
@@ -14,6 +50,12 @@ const dom = {
   fullscreenToggle: document.getElementById('fullscreen-toggle'),
   brandHome: document.getElementById('brand-home'),
   menuScreen: document.getElementById('menu-screen'),
+  categoryHub: document.getElementById('category-hub'),
+  categoryGamesView: document.getElementById('category-games-view'),
+  categoryViewTitle: document.getElementById('category-view-title'),
+  categoryViewSubtitle: document.getElementById('category-view-subtitle'),
+  categoryTabs: document.querySelectorAll('.category-tab'),
+  categoryGameCards: document.querySelectorAll('#category-game-cards .game-card'),
   bubblesGame: document.getElementById('bubbles-game'),
   mathGame: document.getElementById('math-game'),
   sudsGame: document.getElementById('suds-game'),
@@ -24,6 +66,13 @@ const dom = {
   sightGame: document.getElementById('sight-game'),
   carverGame: document.getElementById('carver-game'),
   treatGame: document.getElementById('treat-game'),
+  presentsGame: document.getElementById('presents-game'),
+  grinchGame: document.getElementById('grinch-game'),
+  treeGame: document.getElementById('tree-game'),
+  chimneyGame: document.getElementById('chimney-game'),
+  snowmanGame: document.getElementById('snowman-game'),
+  cookiesGame: document.getElementById('cookies-game'),
+  reindeerGame: document.getElementById('reindeer-game'),
   puzzleMenu: document.getElementById('puzzle-menu'),
   sudokuGame: document.getElementById('sudoku-game'),
   modeToggle: document.getElementById('mode-toggle'),
@@ -37,6 +86,34 @@ const dom = {
 const PUZZLE_VIEWS = ['puzzles', 'sudoku'];
 function isPuzzleView(view) {
   return PUZZLE_VIEWS.includes(view);
+}
+
+function renderMenuCategory() {
+  const cat = state.activeCategory;
+  if (!cat || !CATEGORY_META[cat]) {
+    dom.categoryHub.style.display = 'flex';
+    dom.categoryGamesView.style.display = 'none';
+    return;
+  }
+
+  dom.categoryHub.style.display = 'none';
+  dom.categoryGamesView.style.display = 'flex';
+  dom.categoryViewTitle.textContent = CATEGORY_META[cat].title;
+  dom.categoryViewSubtitle.textContent = CATEGORY_META[cat].subtitle;
+
+  dom.categoryTabs.forEach(tab => {
+    tab.classList.toggle('active', tab.getAttribute('data-cat') === cat);
+  });
+
+  dom.categoryGameCards.forEach(card => {
+    const match = card.getAttribute('data-category') === cat;
+    card.style.display = match ? 'flex' : 'none';
+  });
+}
+
+function openCategory(cat) {
+  state.activeCategory = cat;
+  switchView(null);
 }
 
 function updateAudioButtonUI() {
@@ -74,9 +151,20 @@ function switchView(game) {
   sightGame.stop();
   carverGame.stop();
   treatGame.stop();
+  presentsGame.stop();
+  grinchGame.stop();
+  treeGame.stop();
+  chimneyGame.stop();
+  snowmanGame.stop();
+  cookiesGame.stop();
+  reindeerGame.stop();
   sudokuGame.stop();
 
   state.currentGame = game;
+  if (game && GAME_CATEGORY[game]) {
+    state.activeCategory = GAME_CATEGORY[game];
+  }
+
   dom.menuScreen.style.display = 'none';
   dom.bubblesGame.style.display = 'none';
   dom.mathGame.style.display = 'none';
@@ -88,6 +176,13 @@ function switchView(game) {
   dom.sightGame.style.display = 'none';
   dom.carverGame.style.display = 'none';
   dom.treatGame.style.display = 'none';
+  dom.presentsGame.style.display = 'none';
+  dom.grinchGame.style.display = 'none';
+  dom.treeGame.style.display = 'none';
+  dom.chimneyGame.style.display = 'none';
+  dom.snowmanGame.style.display = 'none';
+  dom.cookiesGame.style.display = 'none';
+  dom.reindeerGame.style.display = 'none';
   dom.puzzleMenu.style.display = 'none';
   dom.sudokuGame.style.display = 'none';
 
@@ -123,6 +218,27 @@ function switchView(game) {
   } else if (game === 'treat') {
     dom.treatGame.style.display = 'flex';
     treatGame.start();
+  } else if (game === 'presents') {
+    dom.presentsGame.style.display = 'flex';
+    presentsGame.start();
+  } else if (game === 'grinch') {
+    dom.grinchGame.style.display = 'flex';
+    grinchGame.start();
+  } else if (game === 'tree') {
+    dom.treeGame.style.display = 'flex';
+    treeGame.start();
+  } else if (game === 'chimney') {
+    dom.chimneyGame.style.display = 'flex';
+    chimneyGame.start();
+  } else if (game === 'snowman') {
+    dom.snowmanGame.style.display = 'flex';
+    snowmanGame.start();
+  } else if (game === 'cookies') {
+    dom.cookiesGame.style.display = 'flex';
+    cookiesGame.start();
+  } else if (game === 'reindeer') {
+    dom.reindeerGame.style.display = 'flex';
+    reindeerGame.start();
   } else if (game === 'puzzles') {
     dom.puzzleMenu.style.display = 'flex';
     renderPuzzleMenu();
@@ -131,6 +247,7 @@ function switchView(game) {
     sudokuGame.start();
   } else {
     dom.menuScreen.style.display = 'flex';
+    renderMenuCategory();
   }
 }
 
@@ -174,7 +291,12 @@ function renderPuzzleMenu() {
 }
 
 dom.modeToggle.addEventListener('click', () => {
-  switchView(isPuzzleView(state.currentGame) ? null : 'puzzles');
+  if (isPuzzleView(state.currentGame)) {
+    state.activeCategory = null;
+    switchView(null);
+  } else {
+    switchView('puzzles');
+  }
 });
 
 // Audio toggle cycles: FX Only -> Voice & FX -> Muted -> FX Only
@@ -197,6 +319,18 @@ dom.fullscreenToggle.addEventListener('click', () => {
   }
 });
 
+// Category Hub & Category Tab navigation
+document.getElementById('select-cat-classic').addEventListener('click', () => openCategory('classic'));
+document.getElementById('select-cat-halloween').addEventListener('click', () => openCategory('halloween'));
+document.getElementById('select-cat-christmas').addEventListener('click', () => openCategory('christmas'));
+document.getElementById('back-to-categories').addEventListener('click', () => openCategory(null));
+
+dom.categoryTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    openCategory(tab.getAttribute('data-cat'));
+  });
+});
+
 // Navigation buttons
 document.getElementById('select-bubbles').addEventListener('click', () => switchView('bubbles'));
 document.getElementById('select-math').addEventListener('click', () => switchView('math'));
@@ -208,6 +342,13 @@ document.getElementById('select-caterpillar').addEventListener('click', () => sw
 document.getElementById('select-sight').addEventListener('click', () => switchView('sight'));
 document.getElementById('select-carver').addEventListener('click', () => switchView('carver'));
 document.getElementById('select-treat').addEventListener('click', () => switchView('treat'));
+document.getElementById('select-presents').addEventListener('click', () => switchView('presents'));
+document.getElementById('select-grinch').addEventListener('click', () => switchView('grinch'));
+document.getElementById('select-tree').addEventListener('click', () => switchView('tree'));
+document.getElementById('select-chimney').addEventListener('click', () => switchView('chimney'));
+document.getElementById('select-snowman').addEventListener('click', () => switchView('snowman'));
+document.getElementById('select-cookies').addEventListener('click', () => switchView('cookies'));
+document.getElementById('select-reindeer').addEventListener('click', () => switchView('reindeer'));
 
 document.getElementById('back-from-bubbles').addEventListener('click', () => switchView(null));
 document.getElementById('back-from-math').addEventListener('click', () => switchView(null));
@@ -219,7 +360,22 @@ document.getElementById('back-from-caterpillar').addEventListener('click', () =>
 document.getElementById('back-from-sight').addEventListener('click', () => switchView(null));
 document.getElementById('back-from-carver').addEventListener('click', () => switchView(null));
 document.getElementById('back-from-treat').addEventListener('click', () => switchView(null));
-dom.brandHome.addEventListener('click', () => switchView(isPuzzleView(state.currentGame) ? 'puzzles' : null));
+document.getElementById('back-from-presents').addEventListener('click', () => switchView(null));
+document.getElementById('back-from-grinch').addEventListener('click', () => switchView(null));
+document.getElementById('back-from-tree').addEventListener('click', () => switchView(null));
+document.getElementById('back-from-chimney').addEventListener('click', () => switchView(null));
+document.getElementById('back-from-snowman').addEventListener('click', () => switchView(null));
+document.getElementById('back-from-cookies').addEventListener('click', () => switchView(null));
+document.getElementById('back-from-reindeer').addEventListener('click', () => switchView(null));
+
+dom.brandHome.addEventListener('click', () => {
+  if (isPuzzleView(state.currentGame)) {
+    switchView('puzzles');
+  } else {
+    state.activeCategory = null;
+    switchView(null);
+  }
+});
 
 // Puzzle Room navigation
 document.getElementById('select-sudoku').addEventListener('click', () => switchView('sudoku'));
@@ -253,14 +409,37 @@ window.addEventListener('keydown', (e) => {
     carverGame.handleKeyPress(e.key);
   } else if (state.currentGame === 'treat') {
     treatGame.handleKeyPress(e.key);
+  } else if (state.currentGame === 'presents') {
+    presentsGame.handleKeyPress(e.key);
+  } else if (state.currentGame === 'grinch') {
+    grinchGame.handleKeyPress(e.key);
+  } else if (state.currentGame === 'tree') {
+    treeGame.handleKeyPress(e.key);
+  } else if (state.currentGame === 'chimney') {
+    chimneyGame.handleKeyPress(e.key);
+  } else if (state.currentGame === 'snowman') {
+    snowmanGame.handleKeyPress(e.key);
+  } else if (state.currentGame === 'cookies') {
+    cookiesGame.handleKeyPress(e.key);
+  } else if (state.currentGame === 'reindeer') {
+    reindeerGame.handleKeyPress(e.key);
   } else if (state.currentGame === 'sudoku') {
     sudokuGame.handleKeyDown(e);
   }
 });
 
-// Deep-link directly to any game if specified in the URL hash (default is Kids Arcade menu)
+// Deep-link directly to any game or category if specified in the URL hash
 const initialHash = location.hash.replace('#', '');
-const validGames = ['bubbles', 'math', 'suds', 'map', 'connect', 'phonics', 'caterpillar', 'sight', 'carver', 'treat', 'puzzles', 'sudoku'];
-if (validGames.includes(initialHash)) {
+const validGames = [
+  'bubbles', 'math', 'suds', 'map', 'connect', 'phonics', 'caterpillar', 'sight',
+  'carver', 'treat',
+  'presents', 'grinch', 'tree', 'chimney', 'snowman', 'cookies', 'reindeer',
+  'puzzles', 'sudoku'
+];
+if (CATEGORY_META[initialHash]) {
+  openCategory(initialHash);
+} else if (validGames.includes(initialHash)) {
   switchView(initialHash);
+} else {
+  renderMenuCategory();
 }

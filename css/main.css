@@ -263,6 +263,192 @@
       background: linear-gradient(180deg, #fff 0%, #faf5ff 100%);
     }
 
+    .card-presents {
+      border-color: #f87171;
+    }
+    .card-presents:hover {
+      background: linear-gradient(180deg, #fff 0%, #fef2f2 100%);
+    }
+
+    .card-grinch {
+      border-color: #84cc16;
+    }
+    .card-grinch:hover {
+      background: linear-gradient(180deg, #fff 0%, #f7fee7 100%);
+    }
+
+    .card-tree {
+      border-color: #34d399;
+    }
+    .card-tree:hover {
+      background: linear-gradient(180deg, #fff 0%, #ecfdf5 100%);
+    }
+
+    .card-chimney {
+      border-color: #60a5fa;
+    }
+    .card-chimney:hover {
+      background: linear-gradient(180deg, #fff 0%, #eff6ff 100%);
+    }
+
+    .card-snowman {
+      border-color: #38bdf8;
+    }
+    .card-snowman:hover {
+      background: linear-gradient(180deg, #fff 0%, #f0f9ff 100%);
+    }
+
+    .card-cookies {
+      border-color: #fb7185;
+    }
+    .card-cookies:hover {
+      background: linear-gradient(180deg, #fff 0%, #fff1f2 100%);
+    }
+
+    .card-reindeer {
+      border-color: #f59e0b;
+    }
+    .card-reindeer:hover {
+      background: linear-gradient(180deg, #fff 0%, #fffbeb 100%);
+    }
+
+    /* Home Screen Category Hub & Sub-menu Navigation */
+    #category-hub,
+    #category-games-view {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #category-games-view {
+      display: none;
+    }
+
+    .category-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .category-card {
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 34px 22px 28px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.09);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.22s ease;
+      border: 4px solid transparent;
+      position: relative;
+    }
+
+    .category-card:hover {
+      transform: translateY(-9px);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.14);
+    }
+
+    .cat-classic {
+      border-color: #60a5fa;
+    }
+    .cat-classic:hover {
+      background: linear-gradient(180deg, #fff 0%, #eff6ff 100%);
+    }
+
+    .cat-halloween {
+      border-color: #fb923c;
+    }
+    .cat-halloween:hover {
+      background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);
+    }
+
+    .cat-christmas {
+      border-color: #f87171;
+    }
+    .cat-christmas:hover {
+      background: linear-gradient(180deg, #fff 0%, #fef2f2 100%);
+    }
+
+    .cat-count-badge {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    .cat-classic .cat-count-badge { background: #dbeafe; color: #1d4ed8; }
+    .cat-halloween .cat-count-badge { background: #ffedd5; color: #c2410c; }
+    .cat-christmas .cat-count-badge { background: #fee2e2; color: #b91c1c; }
+
+    .btn-cat-classic {
+      background: linear-gradient(45deg, #3b82f6, #06b6d4);
+    }
+    .btn-cat-halloween {
+      background: linear-gradient(45deg, #f97316, #9333ea);
+    }
+    .btn-cat-christmas {
+      background: linear-gradient(45deg, #ef4444, #16a34a);
+    }
+
+    .category-nav-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 10px 16px;
+      border-radius: 24px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .category-tab {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 2px solid transparent;
+      background: #f1f5f9;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .category-tab:hover {
+      background: #e2e8f0;
+    }
+
+    .category-tab.active[data-cat="classic"] {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .category-tab.active[data-cat="halloween"] {
+      background: #ea580c;
+      color: white;
+    }
+
+    .category-tab.active[data-cat="christmas"] {
+      background: #dc2626;
+      color: white;
+    }
+
     .card-icon {
       font-size: 4rem;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
@@ -335,6 +521,34 @@
 
     .btn-play-treat {
       background: linear-gradient(45deg, #9333ea, #c084fc);
+    }
+
+    .btn-play-presents {
+      background: linear-gradient(45deg, #ef4444, #dc2626);
+    }
+
+    .btn-play-grinch {
+      background: linear-gradient(45deg, #65a30d, #16a34a);
+    }
+
+    .btn-play-tree {
+      background: linear-gradient(45deg, #059669, #10b981);
+    }
+
+    .btn-play-chimney {
+      background: linear-gradient(45deg, #1d4ed8, #dc2626);
+    }
+
+    .btn-play-snowman {
+      background: linear-gradient(45deg, #0284c7, #38bdf8);
+    }
+
+    .btn-play-cookies {
+      background: linear-gradient(45deg, #e11d48, #f59e0b);
+    }
+
+    .btn-play-reindeer {
+      background: linear-gradient(45deg, #dc2626, #15803d);
     }
 
     /* Common Game Header & Controls */

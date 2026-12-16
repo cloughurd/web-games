@@ -418,6 +418,207 @@
         });
       }
 
+      playUnwrap() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        // Short crisp wrapping-paper rustle using filtered white noise
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.11);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(2400, now);
+        filter.Q.setValueAtTime(1.2, now);
+
+        const noiseGain = this.ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.35, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(this.ctx.destination);
+        noise.start(now);
+
+        // Bright holiday bell ping
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1046.5, now + 0.02);
+        osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.12);
+        gain.gain.setValueAtTime(0.24, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now + 0.02);
+        osc.stop(now + 0.23);
+      }
+
+      playJingleFanfare() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Cheerful jingle-bell motif: E5, E5, E5, G5, C5, D5, E5 -> C6
+        const motif = [
+          { f: 659.25, t: 0.00, d: 0.14 },
+          { f: 659.25, t: 0.13, d: 0.14 },
+          { f: 659.25, t: 0.26, d: 0.22 },
+          { f: 783.99, t: 0.44, d: 0.16 },
+          { f: 1046.50, t: 0.58, d: 0.45 }
+        ];
+        motif.forEach(({ f, t, d }) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = now + t;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.28, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + d);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + d + 0.02);
+        });
+      }
+
+      playGrinchSneak() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Playful mischievous pizzicato tiptoe notes
+        const notes = [293.66, 311.13, 349.23];
+        notes.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = now + i * 0.055;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.22, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.07);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.08);
+        });
+      }
+
+      playSackStuff() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        // Cartoon swoop + plump pop into sack
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.09);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.16);
+        gain.gain.setValueAtTime(0.32, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      }
+
+      playOrnamentHang() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Delicate crystalline bauble chime
+        const freqs = [987.77, 1318.51, 1567.98];
+        freqs.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = now + i * 0.04;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.2, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.26);
+        });
+      }
+
+      playTreeLights() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Magical ascending fairy-light sparkle cascade
+        const freqs = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51, 1567.98];
+        freqs.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = now + i * 0.065;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.22, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.46);
+        });
+      }
+
+      playSleighWhoosh() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        // Sleigh-bell shimmer notes
+        [1318.5, 1568.0, 2093.0].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = now + i * 0.04;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.14, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.14);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.15);
+        });
+      }
+
+      playSnowPop() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        // Soft puffy snowball pat + sparkle chime
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+        gain.gain.setValueAtTime(0.32, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.11);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+
       speak(text, force = false) {
         if (this.mode === 'off' || !('speechSynthesis' in window)) return;
         if (!force && !this.isVoiceEnabled()) return;

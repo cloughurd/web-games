@@ -1,0 +1,232 @@
+/* =========================================
+   GAME 11: PRESENT UNWRAP VIEWPORT & STAGE
+   ========================================= */
+#presents-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #fef2f2 0%, #dcfce7 55%, #dbeafe 100%);
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px 48px;
+  gap: 10px;
+}
+
+.presents-info-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 500px;
+  padding: 0 4px;
+  font-weight: 700;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.presents-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #b91c1c;
+}
+
+.presents-counter {
+  background: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #166534;
+}
+
+#presents-picture-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(153, 27, 27, 0.16);
+  border: 6px solid #ffffff;
+  background: #fff;
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+#presents-picture-container.celebrate-glow {
+  box-shadow: 0 0 38px #f59e0b, 0 0 18px #ef4444, 0 14px 32px rgba(0,0,0,0.18);
+  animation: presentRevealBounce 0.8s ease;
+}
+
+@keyframes presentRevealBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+#presents-picture {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#presents-picture svg,
+#presents-picture img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+#presents-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.present-tile {
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 -4px 8px rgba(0,0,0,0.12), 0 3px 8px rgba(0,0,0,0.12);
+  transition: transform 0.15s ease, opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Wrapping paper themes */
+.present-wrap-red {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0 8px, transparent 8px 16px),
+    linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+}
+.present-wrap-green {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(254, 240, 138, 0.35) 3px, transparent 4px),
+    radial-gradient(circle at 80% 75%, rgba(254, 240, 138, 0.35) 3px, transparent 4px),
+    linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+}
+.present-wrap-blue {
+  background:
+    radial-gradient(circle at 25% 25%, rgba(255,255,255,0.3) 2.5px, transparent 3.5px),
+    radial-gradient(circle at 75% 75%, rgba(255,255,255,0.3) 2.5px, transparent 3.5px),
+    linear-gradient(135deg, #38bdf8 0%, #0369a1 100%);
+}
+.present-wrap-gold {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.2) 0 6px, transparent 6px 14px),
+    linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+}
+
+/* Satin ribbon cross on each gift tile */
+.present-tile::before,
+.present-tile::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  box-shadow: 0 0 4px rgba(0,0,0,0.18);
+}
+
+.present-tile::before {
+  width: 14px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #fde047, #facc15, #fde047);
+}
+
+.present-tile::after {
+  height: 14px;
+  width: 100%;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #fde047, #facc15, #fde047);
+}
+
+.present-wrap-gold::before,
+.present-wrap-gold::after {
+  background: linear-gradient(90deg, #f87171, #dc2626, #f87171);
+}
+
+.present-wrap-blue::before,
+.present-wrap-blue::after {
+  background: linear-gradient(90deg, #f1f5f9, #e2e8f0, #f1f5f9);
+}
+
+/* Gift tag holding the letter/number */
+.present-tag {
+  position: relative;
+  z-index: 2;
+  background: #fffbeb;
+  border: 2.5px solid #dc2626;
+  border-radius: 12px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  line-height: 1;
+  color: #b91c1c;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+}
+
+.present-wrap-green .present-tag {
+  border-color: #15803d;
+  color: #166534;
+}
+
+.present-wrap-blue .present-tag {
+  border-color: #0284c7;
+  color: #0369a1;
+}
+
+.present-tile:hover {
+  transform: scale(1.04);
+}
+
+.present-tile.unwrapped {
+  opacity: 0;
+  transform: scale(0.45) rotate(-14deg) translateY(-12px);
+  pointer-events: none;
+}
+
+.present-confetti {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1.45rem;
+  animation: presentConfettiFly 0.58s ease-out forwards;
+  z-index: 12;
+}
+
+@keyframes presentConfettiFly {
+  0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(140deg); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .present-tag {
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 1.55rem;
+    padding: 2px 7px;
+  }
+}

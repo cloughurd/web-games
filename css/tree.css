@@ -1,0 +1,269 @@
+/* =========================================
+   GAME 13: TREE DECORATOR VIEWPORT & STAGE
+   ========================================= */
+#tree-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 25%, #1e3a5f 0%, #0f172a 65%, #020617 100%);
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px 46px;
+  gap: 10px;
+  color: white;
+  transition: background 0.7s ease;
+}
+
+#tree-stage.lit-up {
+  background: radial-gradient(circle at 50% 38%, #1e3a8a 0%, #0f172a 65%, #020617 100%);
+}
+
+.tree-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.tree-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: #fde047;
+  text-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+
+.tree-subtitle {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #bae6fd;
+}
+
+.tree-canvas-wrap {
+  position: relative;
+  width: min(86vw, 370px);
+  aspect-ratio: 380 / 390;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tree-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+}
+
+/* Ornament Hook Slots */
+.tree-hook {
+  cursor: pointer;
+}
+
+.tree-hook-ring {
+  fill: rgba(254, 240, 138, 0.2);
+  stroke: #fef08a;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.tree-hook:hover .tree-hook-ring {
+  fill: rgba(254, 240, 138, 0.42);
+  stroke: #ffffff;
+}
+
+.tree-hook-topper .tree-hook-ring {
+  stroke: #facc15;
+  stroke-width: 3;
+  animation: topperPulse 1.1s infinite alternate ease-in-out;
+}
+
+@keyframes topperPulse {
+  0% { filter: drop-shadow(0 0 4px #facc15); opacity: 0.85; }
+  100% { filter: drop-shadow(0 0 14px #fef08a); opacity: 1; }
+}
+
+.tree-badge-circle {
+  fill: #ffffff;
+  stroke: #dc2626;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}
+
+.tree-hook-topper .tree-badge-circle {
+  fill: #fef08a;
+  stroke: #ca8a04;
+}
+
+.tree-badge-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  fill: #b91c1c;
+  pointer-events: none;
+}
+
+.tree-hook-topper .tree-badge-text {
+  fill: #92400e;
+}
+
+/* Placed Ornaments */
+.tree-ornament-placed {
+  animation: ornamentPop 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.35);
+}
+
+@keyframes ornamentPop {
+  0% { transform: scale(0.2); opacity: 0; }
+  70% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.tree-star-glow {
+  filter: drop-shadow(0 0 14px #facc15) drop-shadow(0 0 26px rgba(254, 240, 138, 0.8));
+  animation: starTwinkle 1.8s infinite alternate ease-in-out;
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.9; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1.06); }
+}
+
+/* Fairy Lights */
+.tree-light-bulb {
+  opacity: 0.18;
+  transition: opacity 0.4s ease;
+}
+
+#tree-stage.lit-up .tree-light-bulb {
+  opacity: 1;
+  animation: lightTwinkle 1.3s infinite alternate ease-in-out;
+}
+
+#tree-stage.lit-up .tree-light-bulb:nth-child(2n) {
+  animation-delay: 0.45s;
+}
+
+#tree-stage.lit-up .tree-light-bulb:nth-child(3n) {
+  animation-delay: 0.85s;
+}
+
+@keyframes lightTwinkle {
+  0% { opacity: 0.55; filter: drop-shadow(0 0 3px currentColor); }
+  100% { opacity: 1; filter: drop-shadow(0 0 10px currentColor); }
+}
+
+/* Touch Keypad */
+.tree-keypad {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 480px;
+}
+
+.tree-key-btn {
+  background: white;
+  border: 2.5px solid #f87171;
+  border-radius: 14px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: #b91c1c;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.tree-key-btn:hover {
+  transform: translateY(-3px) scale(1.08);
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+
+.tree-key-btn.topper-key {
+  background: linear-gradient(180deg, #fef9c3, #fde047);
+  border-color: #ca8a04;
+  color: #92400e;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.6);
+}
+
+.tree-key-btn.hung-done {
+  background: #334155;
+  border-color: #475569;
+  color: #94a3b8;
+  opacity: 0.38;
+  cursor: default;
+  transform: none;
+}
+
+/* Light Theme Actions Bar */
+.tree-actions-bar {
+  display: none;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: treeFadeIn 0.45s ease-out;
+}
+
+.tree-actions-bar.show {
+  display: flex;
+}
+
+@keyframes treeFadeIn {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.tree-theme-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  border-radius: 20px;
+  padding: 6px 13px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tree-theme-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.05);
+}
+
+.tree-theme-btn.active {
+  background: #facc15;
+  border-color: #fef08a;
+  color: #1e293b;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+}
+
+.tree-next-btn {
+  background: linear-gradient(45deg, #22c55e, #15803d);
+  color: white;
+  border: none;
+  border-radius: 24px;
+  padding: 8px 20px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.tree-next-btn:hover {
+  transform: scale(1.06);
+}
+
+@media (max-width: 600px) {
+  .tree-title { font-size: 1.4rem; }
+  .tree-canvas-wrap { width: min(88vw, 310px); }
+  .tree-key-btn { min-width: 40px; height: 40px; font-size: 1.25rem; }
+}

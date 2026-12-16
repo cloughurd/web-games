@@ -1,0 +1,217 @@
+/* =========================================
+   GAME 15: BUILD A SNOWMAN
+   ========================================= */
+#snowman-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0284c7 0%, #7dd3fc 52%, #e0f2fe 100%);
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px 46px;
+  gap: 10px;
+}
+
+.snowman-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.snowman-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(3, 105, 161, 0.45);
+}
+
+.snowman-subtitle {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+.snowman-canvas-wrap {
+  position: relative;
+  width: min(86vw, 370px);
+  aspect-ratio: 380 / 370;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.snowman-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 22px rgba(2, 132, 199, 0.25));
+}
+
+/* Snowman Dance Celebration */
+#snowman-stage.dancing #snowman-body-root {
+  transform-origin: 190px 330px;
+  animation: snowmanDance 0.9s infinite ease-in-out alternate;
+}
+
+@keyframes snowmanDance {
+  0% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(0deg) translateY(-8px); }
+  100% { transform: rotate(4deg) translateY(0); }
+}
+
+/* Falling Snowflakes when finished */
+.snowman-flake {
+  opacity: 0.45;
+}
+
+#snowman-stage.dancing .snowman-flake {
+  opacity: 0.95;
+  animation: snowTwinkle 1.4s infinite alternate ease-in-out;
+}
+
+@keyframes snowTwinkle {
+  0% { transform: translateY(-4px); opacity: 0.55; }
+  100% { transform: translateY(8px); opacity: 1; }
+}
+
+/* Dotted Target Slots */
+.snowman-slot {
+  cursor: pointer;
+}
+
+.snowman-slot-outline {
+  fill: rgba(255, 255, 255, 0.32);
+  stroke: #0369a1;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.snowman-slot:hover .snowman-slot-outline {
+  fill: rgba(255, 255, 255, 0.58);
+  stroke: #0c4a6e;
+}
+
+.snowman-badge-circle {
+  fill: #ffffff;
+  stroke: #0284c7;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22));
+}
+
+.snowman-badge-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  fill: #0369a1;
+  pointer-events: none;
+}
+
+.snowman-part-placed {
+  animation: snowPartPop 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.35);
+}
+
+@keyframes snowPartPop {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Touch Keypad */
+.snowman-keypad {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 460px;
+}
+
+.snowman-key-btn {
+  background: #ffffff;
+  border: 2.5px solid #38bdf8;
+  border-radius: 14px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #0369a1;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.snowman-key-btn:hover {
+  transform: translateY(-3px) scale(1.08);
+  background: #e0f2fe;
+}
+
+.snowman-key-btn.built-done {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #94a3b8;
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+/* Outfit Color Switcher Bar */
+.snowman-actions-bar {
+  display: none;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.snowman-actions-bar.show {
+  display: flex;
+}
+
+.snowman-color-btn {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #bae6fd;
+  color: #0f172a;
+  border-radius: 20px;
+  padding: 6px 13px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.snowman-color-btn:hover {
+  transform: scale(1.05);
+}
+
+.snowman-color-btn.active {
+  background: #0284c7;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.snowman-next-btn {
+  background: linear-gradient(45deg, #0284c7, #0ea5e9);
+  color: white;
+  border: none;
+  border-radius: 24px;
+  padding: 8px 20px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.snowman-next-btn:hover {
+  transform: scale(1.06);
+}
+
+@media (max-width: 600px) {
+  .snowman-title { font-size: 1.4rem; }
+  .snowman-canvas-wrap { width: min(88vw, 305px); }
+}

@@ -18,6 +18,13 @@
   <link rel="stylesheet" href="css/sight.css">
   <link rel="stylesheet" href="css/carver.css">
   <link rel="stylesheet" href="css/treat.css">
+  <link rel="stylesheet" href="css/presents.css">
+  <link rel="stylesheet" href="css/grinch.css">
+  <link rel="stylesheet" href="css/tree.css">
+  <link rel="stylesheet" href="css/chimney.css">
+  <link rel="stylesheet" href="css/snowman.css">
+  <link rel="stylesheet" href="css/cookies.css">
+  <link rel="stylesheet" href="css/reindeer.css">
   <link rel="stylesheet" href="css/puzzles.css">
   <link rel="stylesheet" href="css/sudoku.css">
 </head>
@@ -46,88 +53,188 @@
   <main>
     <!-- MENU SCREEN -->
     <section id="menu-screen">
-      <h1 class="menu-title">What would you like to play?</h1>
-      <p class="menu-subtitle">Pick a game to start learning with fun!</p>
+      <!-- Category Hub (Home View) -->
+      <div id="category-hub">
+        <h1 class="menu-title">What would you like to play?</h1>
+        <p class="menu-subtitle">Pick a collection to start learning with fun!</p>
 
-      <div class="game-cards">
-        <!-- Card 1: Letter & Number Bubbles -->
-        <div class="game-card card-bubbles" id="select-bubbles">
-          <div class="card-icon">🫧</div>
-          <h2 class="card-name">Bubble Pop</h2>
-          <p class="card-desc">Pop falling letters and numbers before they hit the ground by pressing matching keys or tapping!</p>
-          <button class="btn-play btn-play-bubbles">Play Bubbles</button>
+        <div class="category-cards">
+          <div class="category-card cat-classic" id="select-cat-classic">
+            <div class="card-icon">🎈</div>
+            <h2 class="card-name">Classic Games</h2>
+            <span class="cat-count-badge">8 Games</span>
+            <p class="card-desc">Pop bubbles, count numbers, scrub pictures, phonics, spelling, quests &amp; 4 in a Row!</p>
+            <button class="btn-play btn-cat-classic">Explore Classic</button>
+          </div>
+
+          <div class="category-card cat-halloween" id="select-cat-halloween">
+            <div class="card-icon">🎃</div>
+            <h2 class="card-name">Halloween</h2>
+            <span class="cat-count-badge">2 Games</span>
+            <p class="card-desc">Carve glowing Jack-o'-Lanterns and knock on spooky doors for Trick-or-Treat!</p>
+            <button class="btn-play btn-cat-halloween">Explore Halloween</button>
+          </div>
+
+          <div class="category-card cat-christmas" id="select-cat-christmas">
+            <div class="card-icon">🎄</div>
+            <h2 class="card-name">Christmas</h2>
+            <span class="cat-count-badge">7 Games</span>
+            <p class="card-desc">Unwrap presents, sneaky Grinch, decorate trees, Santa's sleigh, snowmen, cookies &amp; reindeer!</p>
+            <button class="btn-play btn-cat-christmas">Explore Christmas</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtered Category Games View -->
+      <div id="category-games-view">
+        <div class="category-nav-bar">
+          <button class="btn-back" id="back-to-categories">← All Categories</button>
+          <div class="category-tabs">
+            <button class="category-tab" data-cat="classic">🎈 Classic (8)</button>
+            <button class="category-tab" data-cat="halloween">🎃 Halloween (2)</button>
+            <button class="category-tab" data-cat="christmas">🎄 Christmas (7)</button>
+          </div>
         </div>
 
-        <!-- Card 2: Math Stars -->
-        <div class="game-card card-math" id="select-math">
-          <div class="card-icon">🔢</div>
-          <h2 class="card-name">Number Match</h2>
-          <p class="card-desc">Add up the colorful items and press the matching number key (0 - 9)!</p>
-          <button class="btn-play btn-play-math">Play Numbers</button>
-        </div>
+        <h1 class="menu-title" id="category-view-title">Classic Games</h1>
+        <p class="menu-subtitle" id="category-view-subtitle">Pick a game to start learning with fun!</p>
 
-        <!-- Card 3: Soap Scrub -->
-        <div class="game-card card-suds" id="select-suds">
-          <div class="card-icon">🧼</div>
-          <h2 class="card-name">Soap Scrub</h2>
-          <p class="card-desc">Wash away soapy suds by typing matching letters or numbers to reveal the hidden cartoon picture!</p>
-          <button class="btn-play btn-play-suds">Play Scrub</button>
-        </div>
+        <div class="game-cards" id="category-game-cards">
+          <!-- Card 1: Letter & Number Bubbles -->
+          <div class="game-card card-bubbles" id="select-bubbles" data-category="classic">
+            <div class="card-icon">🫧</div>
+            <h2 class="card-name">Bubble Pop</h2>
+            <p class="card-desc">Pop falling letters and numbers before they hit the ground by pressing matching keys or tapping!</p>
+            <button class="btn-play btn-play-bubbles">Play Bubbles</button>
+          </div>
 
-        <!-- Card 4: Castle Quest -->
-        <div class="game-card card-map" id="select-map">
-          <div class="card-icon">🏰</div>
-          <h2 class="card-name">Castle Quest</h2>
-          <p class="card-desc">Hop square-by-square across the map to reach the royal castle by typing adjacent letters and numbers!</p>
-          <button class="btn-play btn-play-map">Play Quest</button>
-        </div>
+          <!-- Card 2: Math Stars -->
+          <div class="game-card card-math" id="select-math" data-category="classic">
+            <div class="card-icon">🔢</div>
+            <h2 class="card-name">Number Match</h2>
+            <p class="card-desc">Add up the colorful items and press the matching number key (0 - 9)!</p>
+            <button class="btn-play btn-play-math">Play Numbers</button>
+          </div>
 
-        <!-- Card 5: 4 in a Row -->
-        <div class="game-card card-connect" id="select-connect">
-          <div class="card-icon">🔴</div>
-          <h2 class="card-name">4 in a Row</h2>
-          <p class="card-desc">Two-player fun! Type the letter above a column to drop your piece and connect four in a line!</p>
-          <button class="btn-play btn-play-connect">Play 4 in a Row</button>
-        </div>
+          <!-- Card 3: Soap Scrub -->
+          <div class="game-card card-suds" id="select-suds" data-category="classic">
+            <div class="card-icon">🧼</div>
+            <h2 class="card-name">Soap Scrub</h2>
+            <p class="card-desc">Wash away soapy suds by typing matching letters or numbers to reveal the hidden cartoon picture!</p>
+            <button class="btn-play btn-play-suds">Play Scrub</button>
+          </div>
 
-        <!-- Card 6: Animal Phonics -->
-        <div class="game-card card-phonics" id="select-phonics">
-          <div class="card-icon">🦁</div>
-          <h2 class="card-name">Animal Phonics</h2>
-          <p class="card-desc">Find the starting letter for cute animals and items! Type the key or tap to match.</p>
-          <button class="btn-play btn-play-phonics">Play Phonics</button>
-        </div>
+          <!-- Card 4: Castle Quest -->
+          <div class="game-card card-map" id="select-map" data-category="classic">
+            <div class="card-icon">🏰</div>
+            <h2 class="card-name">Castle Quest</h2>
+            <p class="card-desc">Hop square-by-square across the map to reach the royal castle by typing adjacent letters and numbers!</p>
+            <button class="btn-play btn-play-map">Play Quest</button>
+          </div>
 
-        <!-- Card 7: Spelling Caterpillar -->
-        <div class="game-card card-caterpillar" id="select-caterpillar">
-          <div class="card-icon">🐛</div>
-          <h2 class="card-name">Spelling Caterpillar</h2>
-          <p class="card-desc">Spell simple 3-letter words to feed the caterpillar and watch it turn into a butterfly!</p>
-          <button class="btn-play btn-play-caterpillar">Play Spelling</button>
-        </div>
+          <!-- Card 5: 4 in a Row -->
+          <div class="game-card card-connect" id="select-connect" data-category="classic">
+            <div class="card-icon">🔴</div>
+            <h2 class="card-name">4 in a Row</h2>
+            <p class="card-desc">Two-player fun! Type the letter above a column to drop your piece and connect four in a line!</p>
+            <button class="btn-play btn-play-connect">Play 4 in a Row</button>
+          </div>
 
-        <!-- Card 8: Sight Words -->
-        <div class="game-card card-sight" id="select-sight">
-          <div class="card-icon">👀</div>
-          <h2 class="card-name">Sight Words</h2>
-          <p class="card-desc">Listen to the word spoken out loud, then click the matching card with your mouse!</p>
-          <button class="btn-play btn-play-sight">Play Sight Words</button>
-        </div>
+          <!-- Card 6: Animal Phonics -->
+          <div class="game-card card-phonics" id="select-phonics" data-category="classic">
+            <div class="card-icon">🦁</div>
+            <h2 class="card-name">Animal Phonics</h2>
+            <p class="card-desc">Find the starting letter for cute animals and items! Type the key or tap to match.</p>
+            <button class="btn-play btn-play-phonics">Play Phonics</button>
+          </div>
 
-        <!-- Card 9: Pumpkin Carver -->
-        <div class="game-card card-carver" id="select-carver">
-          <div class="card-icon">🎃</div>
-          <h2 class="card-name">Pumpkin Carver</h2>
-          <p class="card-desc">Press letters to carve dotted lines into a Jack-o'-Lantern, then light the glowing candle inside!</p>
-          <button class="btn-play btn-play-carver">Play Carver</button>
-        </div>
+          <!-- Card 7: Spelling Caterpillar -->
+          <div class="game-card card-caterpillar" id="select-caterpillar" data-category="classic">
+            <div class="card-icon">🐛</div>
+            <h2 class="card-name">Spelling Caterpillar</h2>
+            <p class="card-desc">Spell simple 3-letter words to feed the caterpillar and watch it turn into a butterfly!</p>
+            <button class="btn-play btn-play-caterpillar">Play Spelling</button>
+          </div>
 
-        <!-- Card 10: Trick-or-Treat -->
-        <div class="game-card card-treat" id="select-treat">
-          <div class="card-icon">🍬</div>
-          <h2 class="card-name">Trick-or-Treat!</h2>
-          <p class="card-desc">Knock on the spooky door to meet friendly Halloween friends and collect treats in your candy bucket!</p>
-          <button class="btn-play btn-play-treat">Trick or Treat</button>
+          <!-- Card 8: Sight Words -->
+          <div class="game-card card-sight" id="select-sight" data-category="classic">
+            <div class="card-icon">👀</div>
+            <h2 class="card-name">Sight Words</h2>
+            <p class="card-desc">Listen to the word spoken out loud, then click the matching card with your mouse!</p>
+            <button class="btn-play btn-play-sight">Play Sight Words</button>
+          </div>
+
+          <!-- Card 9: Pumpkin Carver -->
+          <div class="game-card card-carver" id="select-carver" data-category="halloween">
+            <div class="card-icon">🎃</div>
+            <h2 class="card-name">Pumpkin Carver</h2>
+            <p class="card-desc">Press letters to carve dotted lines into a Jack-o'-Lantern, then light the glowing candle inside!</p>
+            <button class="btn-play btn-play-carver">Play Carver</button>
+          </div>
+
+          <!-- Card 10: Trick-or-Treat -->
+          <div class="game-card card-treat" id="select-treat" data-category="halloween">
+            <div class="card-icon">🍬</div>
+            <h2 class="card-name">Trick-or-Treat!</h2>
+            <p class="card-desc">Knock on the spooky door to meet friendly Halloween friends and collect treats in your candy bucket!</p>
+            <button class="btn-play btn-play-treat">Trick or Treat</button>
+          </div>
+
+          <!-- Card 11: Present Unwrap -->
+          <div class="game-card card-presents" id="select-presents" data-category="christmas">
+            <div class="card-icon">🎁</div>
+            <h2 class="card-name">Present Unwrap</h2>
+            <p class="card-desc">Unwrap festive gift paper by pressing matching letters or numbers to reveal hidden Christmas surprises!</p>
+            <button class="btn-play btn-play-presents">Open Presents</button>
+          </div>
+
+          <!-- Card 12: Sneaky Grinch -->
+          <div class="game-card card-grinch" id="select-grinch" data-category="christmas">
+            <div class="card-icon">💚</div>
+            <h2 class="card-name">Sneaky Grinch</h2>
+            <p class="card-desc">Press the letter or number on each Christmas toy and decoration to send the Grinch sneaking it into his sack!</p>
+            <button class="btn-play btn-play-grinch">Play Grinch</button>
+          </div>
+
+          <!-- Card 13: Tree Decorator -->
+          <div class="game-card card-tree" id="select-tree" data-category="christmas">
+            <div class="card-icon">🎄</div>
+            <h2 class="card-name">Tree Decorator</h2>
+            <p class="card-desc">Press letters and numbers to hang ornaments on the Christmas tree, top it with a star, and light it up!</p>
+            <button class="btn-play btn-play-tree">Decorate Tree</button>
+          </div>
+
+          <!-- Card 14: Santa's Chimney Drop -->
+          <div class="game-card card-chimney" id="select-chimney" data-category="christmas">
+            <div class="card-icon">🎅</div>
+            <h2 class="card-name">Chimney Drop</h2>
+            <p class="card-desc">Fly Santa's sleigh over snowy rooftops and press each chimney's letter or number to drop a present down!</p>
+            <button class="btn-play btn-play-chimney">Fly Sleigh</button>
+          </div>
+
+          <!-- Card 15: Build a Snowman -->
+          <div class="game-card card-snowman" id="select-snowman" data-category="christmas">
+            <div class="card-icon">⛄</div>
+            <h2 class="card-name">Build a Snowman</h2>
+            <p class="card-desc">Press letters or numbers to stack snowballs, add a carrot nose, scarf, and top hat, then watch Frosty dance!</p>
+            <button class="btn-play btn-play-snowman">Build Snowman</button>
+          </div>
+
+          <!-- Card 16: Santa's Cookie Count -->
+          <div class="game-card card-cookies" id="select-cookies" data-category="christmas">
+            <div class="card-icon">🍪</div>
+            <h2 class="card-name">Cookie Count</h2>
+            <p class="card-desc">Add up plates of gingerbread cookies and holiday treats for Santa by pressing the matching number (0 - 9)!</p>
+            <button class="btn-play btn-play-cookies">Count Cookies</button>
+          </div>
+
+          <!-- Card 17: Reindeer Express -->
+          <div class="game-card card-reindeer" id="select-reindeer" data-category="christmas">
+            <div class="card-icon">🦌</div>
+            <h2 class="card-name">Reindeer Express</h2>
+            <p class="card-desc">Hop Rudolph across the snowy North Pole map collecting bells and treats to reach Santa's Workshop!</p>
+            <button class="btn-play btn-play-reindeer">Play Express</button>
+          </div>
         </div>
       </div>
     </section>
@@ -483,6 +590,379 @@
       </div>
     </section>
 
+    <!-- GAME 11: PRESENT UNWRAP VIEWPORT -->
+    <section class="game-viewport" id="presents-game">
+      <div class="game-top-bar">
+        <button class="btn-back" id="back-from-presents">← Menu</button>
+        <div class="game-options">
+          <div class="toggle-pills" title="Choose character types">
+            <button class="pill-btn active" id="presents-toggle-upper" title="Uppercase (A-Z)">ABC</button>
+            <button class="pill-btn active" id="presents-toggle-lower" title="Lowercase (a-z)">abc</button>
+            <button class="pill-btn" id="presents-toggle-numbers" title="Numbers (0-9)">123</button>
+          </div>
+          <button class="pill-btn" id="presents-custom-btn" title="Wrap a family or surprise photo">📷 My Photo</button>
+          <input type="file" id="presents-file-input" accept="image/*" style="display:none">
+          <button class="pill-btn" id="presents-next-btn">Next Gift ➔</button>
+        </div>
+      </div>
+      <div id="presents-stage">
+        <div class="presents-info-bar">
+          <span id="presents-picture-title" class="presents-title">Mystery Christmas Present 🎁</span>
+          <div class="presents-counter">
+            <span>🎀</span> <span id="presents-progress">0 / 12 opened</span>
+          </div>
+        </div>
+
+        <div id="presents-picture-container">
+          <div id="presents-picture"></div>
+          <div id="presents-grid"></div>
+        </div>
+
+        <div class="stage-hint">⌨️ Press the letter or number on each gift tag (or tap it) to unwrap!</div>
+      </div>
+    </section>
+
+    <!-- GAME 12: SNEAKY GRINCH VIEWPORT -->
+    <section class="game-viewport" id="grinch-game">
+      <div class="game-top-bar">
+        <button class="btn-back" id="back-from-grinch">← Menu</button>
+        <div class="game-options">
+          <div class="toggle-pills" title="Choose character types">
+            <button class="pill-btn active" id="grinch-toggle-upper" title="Uppercase (A-Z)">ABC</button>
+            <button class="pill-btn active" id="grinch-toggle-lower" title="Lowercase (a-z)">abc</button>
+            <button class="pill-btn" id="grinch-toggle-numbers" title="Numbers (0-9)">123</button>
+          </div>
+          <button class="pill-btn" id="grinch-next-btn">Next Room ➔</button>
+        </div>
+      </div>
+      <div id="grinch-stage">
+        <div class="grinch-hud">
+          <span class="grinch-room-title" id="grinch-room-title">Whoville Living Room 🎄</span>
+          <div class="grinch-sack-badge" id="grinch-sack-badge" title="Toys in the Grinch's Sack">
+            <span>🎒</span> <span id="grinch-sack-count">0 / 8</span>
+          </div>
+        </div>
+
+        <div id="grinch-room">
+          <div id="grinch-backdrop"></div>
+          <div id="grinch-items-layer"></div>
+
+          <!-- Animated Grinch Character -->
+          <div id="grinch-actor">
+            <div class="grinch-sprite" id="grinch-sprite">
+              <svg viewBox="0 0 110 120" xmlns="http://www.w3.org/2000/svg" aria-label="The Grinch">
+                <!-- Growing Burlap Sack behind shoulder -->
+                <g id="grinch-sack-group">
+                  <path d="M 32 54 C 10 56, 2 76, 6 95 C 10 110, 34 114, 46 102 C 54 94, 52 68, 40 56 Z"
+                        fill="#a16207" stroke="#713f12" stroke-width="2.5"/>
+                  <path d="M 16 74 Q 28 80 38 72" stroke="#713f12" stroke-width="2" fill="none" opacity="0.5"/>
+                  <path d="M 14 90 Q 26 98 40 88" stroke="#713f12" stroke-width="2" fill="none" opacity="0.5"/>
+                  <!-- Sack tied neck -->
+                  <path d="M 30 50 L 42 54 L 36 62 L 26 57 Z" fill="#ca8a04" stroke="#713f12" stroke-width="2"/>
+                  <line x1="27" y1="57" x2="41" y2="57" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Feet & Legs -->
+                <path d="M 54 96 L 48 112 L 40 113" stroke="#65a30d" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 70 96 L 76 112 L 86 113" stroke="#65a30d" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Fuzzy Green Body (Santa Coat) -->
+                <ellipse cx="63" cy="78" rx="19" ry="23" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+                <rect x="44" y="79" width="38" height="6" rx="2" fill="#1e293b"/>
+                <rect x="59" y="78" width="8" height="8" rx="1.5" fill="#facc15"/>
+                <ellipse cx="63" cy="98" rx="19" ry="5" fill="#ffffff"/>
+                <ellipse cx="63" cy="60" rx="14" ry="5" fill="#ffffff"/>
+
+                <!-- Sneaky Green Arms -->
+                <path d="M 48 67 Q 36 62 35 54" stroke="#84cc16" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <path d="M 78 68 Q 92 64 96 54" stroke="#84cc16" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+                <!-- Fluffy Green Head -->
+                <path d="M 44 45 C 42 28, 52 20, 64 20 C 76 20, 86 28, 84 45 C 86 55, 76 62, 64 62 C 52 62, 42 55, 44 45 Z"
+                      fill="#84cc16" stroke="#4d7c0f" stroke-width="2.5"/>
+                <!-- Cheek Fluff -->
+                <path d="M 43 44 L 38 48 L 44 51" fill="#84cc16" stroke="#4d7c0f" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M 85 44 L 90 48 L 84 51" fill="#84cc16" stroke="#4d7c0f" stroke-width="2" stroke-linejoin="round"/>
+
+                <!-- Mischievous Yellow Eyes & Raised Brows -->
+                <ellipse cx="56" cy="39" rx="5.5" ry="4.5" fill="#fef08a" stroke="#4d7c0f" stroke-width="1.5"/>
+                <ellipse cx="72" cy="39" rx="5.5" ry="4.5" fill="#fef08a" stroke="#4d7c0f" stroke-width="1.5"/>
+                <circle cx="57" cy="39" r="2.3" fill="#dc2626"/>
+                <circle cx="73" cy="39" r="2.3" fill="#dc2626"/>
+                <path d="M 49 32 Q 56 35 61 36" stroke="#365314" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                <path d="M 79 32 Q 72 35 67 36" stroke="#365314" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+                <!-- Nose & Cheeky Grin -->
+                <ellipse cx="64" cy="45" rx="3.2" ry="2.2" fill="#4d7c0f"/>
+                <path id="grinch-smile-path" d="M 52 52 Q 64 59 77 48" stroke="#365314" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+                <!-- Crooked Santa Hat -->
+                <path d="M 45 25 C 50 6, 74 4, 88 18 L 82 25 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+                <rect x="43" y="21" width="42" height="8" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                <circle cx="90" cy="18" r="5.5" fill="#ffffff"/>
+              </svg>
+            </div>
+          </div>
+
+          <div id="grinch-fx-layer"></div>
+          <div class="grinch-heart-popup" id="grinch-heart-popup">❤️</div>
+        </div>
+
+        <div class="stage-hint">⌨️ Press the letter or number on any toy (or tap it) to put it in the Grinch's sack!</div>
+      </div>
+    </section>
+
+    <!-- GAME 13: TREE DECORATOR VIEWPORT -->
+    <section class="game-viewport" id="tree-game">
+      <div class="game-top-bar">
+        <button class="btn-back" id="back-from-tree">← Menu</button>
+        <div class="game-options">
+          <div class="toggle-pills" title="Choose character types">
+            <button class="pill-btn active" id="tree-toggle-upper" title="Uppercase (A-Z)">ABC</button>
+            <button class="pill-btn active" id="tree-toggle-lower" title="Lowercase (a-z)">abc</button>
+            <button class="pill-btn" id="tree-toggle-numbers" title="Numbers (0-9)">123</button>
+          </div>
+          <button class="pill-btn" id="tree-new-btn">New Tree ➔</button>
+        </div>
+      </div>
+      <div id="tree-stage">
+        <div class="tree-header">
+          <div class="tree-title" id="tree-title">Decorate: Classic Pine 🌲</div>
+          <div class="tree-subtitle" id="tree-subtitle">Press letters or numbers to hang ornaments on the tree!</div>
+        </div>
+
+        <div class="tree-canvas-wrap">
+          <svg class="tree-svg" viewBox="0 0 380 390" aria-label="Christmas Tree Canvas">
+            <!-- Soft background stars -->
+            <g opacity="0.55" fill="#fef08a">
+              <circle cx="38" cy="48" r="2.5"/><circle cx="338" cy="64" r="3"/>
+              <circle cx="64" cy="128" r="2"/><circle cx="322" cy="144" r="2.2"/>
+              <circle cx="34" cy="242" r="2.5"/><circle cx="348" cy="252" r="2.5"/>
+            </g>
+            <g id="tree-foliage-group"></g>
+            <g id="tree-lights-group"></g>
+            <g id="tree-ornaments-group"></g>
+          </svg>
+        </div>
+
+        <div class="tree-keypad" id="tree-keypad"></div>
+
+        <div class="tree-actions-bar" id="tree-actions-bar">
+          <button class="tree-theme-btn active" data-theme="gold">✨ Gold</button>
+          <button class="tree-theme-btn" data-theme="rainbow">🌈 Rainbow</button>
+          <button class="tree-theme-btn" data-theme="frost">❄️ Frosty</button>
+          <button class="tree-theme-btn" data-theme="candy">🍬 Candy</button>
+          <button class="tree-next-btn" id="tree-next-btn">Next Tree ➔</button>
+        </div>
+
+        <div class="stage-hint">⌨️ Press matching keys or tap glowing spots on the tree to decorate!</div>
+      </div>
+    </section>
+
+    <!-- GAME 14: SANTA'S CHIMNEY DROP VIEWPORT -->
+    <section class="game-viewport" id="chimney-game">
+      <div class="game-top-bar">
+        <button class="btn-back" id="back-from-chimney">← Menu</button>
+        <div class="game-options">
+          <div class="toggle-pills" title="Choose character types">
+            <button class="pill-btn active" id="chimney-toggle-upper" title="Uppercase (A-Z)">ABC</button>
+            <button class="pill-btn active" id="chimney-toggle-lower" title="Lowercase (a-z)">abc</button>
+            <button class="pill-btn" id="chimney-toggle-numbers" title="Numbers (0-9)">123</button>
+          </div>
+          <button class="pill-btn" id="chimney-next-btn">Next Street ➔</button>
+        </div>
+      </div>
+      <div id="chimney-stage">
+        <div class="chimney-hud">
+          <span class="chimney-street-title" id="chimney-street-title">Candy Cane Lane 🍬</span>
+          <div class="chimney-score-badge">
+            <span>🎁</span> <span id="chimney-score">0 / 5 delivered</span>
+          </div>
+        </div>
+
+        <div id="chimney-scene">
+          <div class="chimney-stars"></div>
+          <div class="chimney-moon"></div>
+
+          <!-- Santa's Flying Sleigh SVG -->
+          <div id="santa-sleigh">
+            <div class="sleigh-inner" id="santa-sleigh-inner">
+              <svg viewBox="0 0 180 78" xmlns="http://www.w3.org/2000/svg" aria-label="Santa's Sleigh">
+                <!-- Reins -->
+                <path d="M 84 42 Q 112 48 134 32" stroke="#facc15" stroke-width="2.5" fill="none"/>
+                <!-- Rudolph -->
+                <ellipse cx="144" cy="40" rx="16" ry="9" fill="#92400e"/>
+                <line x1="134" y1="47" x2="128" y2="59" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="152" y1="47" x2="160" y2="58" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="161" cy="29" r="8.5" fill="#b45309"/>
+                <path d="M 157 21 L 154 11 M 164 21 L 169 12" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="163" cy="27" r="1.8" fill="#1e293b"/>
+                <circle cx="171" cy="31" r="6" fill="#ef4444" opacity="0.45"/>
+                <circle cx="171" cy="31" r="3.4" fill="#ef4444"/>
+                <!-- Sleigh Runners -->
+                <path d="M 14 62 Q 55 67 96 57 Q 106 53 108 44" stroke="#facc15" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                <line x1="34" y1="51" x2="34" y2="62" stroke="#facc15" stroke-width="3.5"/>
+                <line x1="78" y1="50" x2="78" y2="60" stroke="#facc15" stroke-width="3.5"/>
+                <!-- Sleigh Body -->
+                <path d="M 18 30 C 18 52 38 56 88 52 C 98 44 98 32 90 30 L 72 38 L 32 34 Z" fill="#dc2626" stroke="#facc15" stroke-width="2.5"/>
+                <!-- Gift Sack -->
+                <ellipse cx="38" cy="28" rx="14" ry="12" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                <rect x="28" y="17" width="12" height="12" rx="2" fill="#38bdf8"/>
+                <!-- Santa -->
+                <circle cx="68" cy="22" r="10.5" fill="#fecaca"/>
+                <ellipse cx="68" cy="30" rx="10" ry="7" fill="#ffffff"/>
+                <circle cx="65" cy="20" r="1.6" fill="#1e293b"/>
+                <circle cx="72" cy="20" r="1.6" fill="#1e293b"/>
+                <path d="M 56 17 Q 68 -1 81 17 Z" fill="#dc2626"/>
+                <rect x="55" y="14" width="26" height="5.5" rx="3" fill="#ffffff"/>
+                <circle cx="82" cy="8" r="4" fill="#ffffff"/>
+              </svg>
+            </div>
+          </div>
+
+          <div id="chimney-houses"></div>
+        </div>
+
+        <div class="stage-hint">⌨️ Press the letter or number on any chimney (or tap the house) to drop a gift!</div>
+      </div>
+    </section>
+
+    <!-- GAME 15: BUILD A SNOWMAN VIEWPORT -->
+    <section class="game-viewport" id="snowman-game">
+      <div class="game-top-bar">
+        <button class="btn-back" id="back-from-snowman">← Menu</button>
+        <div class="game-options">
+          <div class="toggle-pills" title="Choose character types">
+            <button class="pill-btn active" id="snowman-toggle-upper" title="Uppercase (A-Z)">ABC</button>
+            <button class="pill-btn active" id="snowman-toggle-lower" title="Lowercase (a-z)">abc</button>
+            <button class="pill-btn" id="snowman-toggle-numbers" title="Numbers (0-9)">123</button>
+          </div>
+          <button class="pill-btn" id="snowman-new-btn">New Snowman ➔</button>
+        </div>
+      </div>
+      <div id="snowman-stage">
+        <div class="snowman-header">
+          <div class="snowman-title" id="snowman-title">Build a Snowman! ⛄</div>
+          <div class="snowman-subtitle" id="snowman-subtitle">Press the letter or number to stack the first snowball!</div>
+        </div>
+
+        <div class="snowman-canvas-wrap">
+          <svg class="snowman-svg" viewBox="0 0 380 370" aria-label="Snowman Canvas">
+            <!-- Snowflakes -->
+            <g fill="#ffffff">
+              <circle class="snowman-flake" cx="44" cy="48" r="4.5"/>
+              <circle class="snowman-flake" cx="102" cy="88" r="3.5"/>
+              <circle class="snowman-flake" cx="318" cy="54" r="5"/>
+              <circle class="snowman-flake" cx="344" cy="128" r="4"/>
+              <circle class="snowman-flake" cx="58" cy="176" r="3.5"/>
+              <circle class="snowman-flake" cx="302" cy="196" r="4"/>
+            </g>
+            <!-- Background Pine Trees -->
+            <polygon points="56,220 20,318 92,318" fill="#15803d"/>
+            <polygon points="56,220 40,260 72,260" fill="#ffffff"/>
+            <polygon points="326,228 292,320 360,320" fill="#16a34a"/>
+            <polygon points="326,228 310,266 342,266" fill="#ffffff"/>
+            <!-- Snowy Hill -->
+            <ellipse cx="190" cy="358" rx="220" ry="56" fill="#ffffff"/>
+            <!-- Snowman Root (dances on completion) -->
+            <g id="snowman-body-root">
+              <g id="snowman-parts-group"></g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="snowman-keypad" id="snowman-keypad"></div>
+
+        <div class="snowman-actions-bar" id="snowman-actions-bar">
+          <button class="snowman-color-btn active" data-color="red">❤️ Red</button>
+          <button class="snowman-color-btn" data-color="blue">💙 Blue</button>
+          <button class="snowman-color-btn" data-color="purple">💜 Purple</button>
+          <button class="snowman-color-btn" data-color="green">💚 Green</button>
+          <button class="snowman-next-btn" id="snowman-next-btn">New Snowman ➔</button>
+        </div>
+
+        <div class="stage-hint">⌨️ Press matching keys or tap the dotted shapes to build Frosty!</div>
+      </div>
+    </section>
+
+    <!-- GAME 16: SANTA'S COOKIE COUNT VIEWPORT -->
+    <section class="game-viewport" id="cookies-game">
+      <div class="game-top-bar">
+        <button class="btn-back" id="back-from-cookies">← Menu</button>
+        <div class="game-options">
+          <span class="cookies-plate-badge" id="cookies-plate-count">🍪 Plates: 0</span>
+        </div>
+      </div>
+      <div id="cookies-stage">
+        <div class="cookies-santa-banner">
+          <span class="cookies-santa-icon" id="cookies-santa-icon">🎅</span>
+          <span class="cookies-santa-speech" id="cookies-santa-speech">How many gingerbread cookies for Santa?</span>
+        </div>
+
+        <div class="cookies-plates">
+          <div class="cookie-plate" id="cookies-plate-a"></div>
+          <div class="cookies-plus">+</div>
+          <div class="cookie-plate" id="cookies-plate-b"></div>
+        </div>
+
+        <div class="cookies-equation">
+          <div class="cookies-num" id="cookies-num1">2</div>
+          <div class="cookies-op">+</div>
+          <div class="cookies-num" id="cookies-num2">3</div>
+          <div class="cookies-op">=</div>
+          <div class="cookies-target" id="cookies-target">?</div>
+        </div>
+
+        <div class="cookies-keypad">
+          <button class="cookie-key-btn" data-cookie-key="0">0</button>
+          <button class="cookie-key-btn" data-cookie-key="1">1</button>
+          <button class="cookie-key-btn" data-cookie-key="2">2</button>
+          <button class="cookie-key-btn" data-cookie-key="3">3</button>
+          <button class="cookie-key-btn" data-cookie-key="4">4</button>
+          <button class="cookie-key-btn" data-cookie-key="5">5</button>
+          <button class="cookie-key-btn" data-cookie-key="6">6</button>
+          <button class="cookie-key-btn" data-cookie-key="7">7</button>
+          <button class="cookie-key-btn" data-cookie-key="8">8</button>
+          <button class="cookie-key-btn" data-cookie-key="9">9</button>
+        </div>
+
+        <div class="stage-hint">⌨️ Count the treats and press the matching number (0 - 9) or tap below!</div>
+      </div>
+    </section>
+
+    <!-- GAME 17: REINDEER EXPRESS VIEWPORT -->
+    <section class="game-viewport" id="reindeer-game">
+      <div class="game-top-bar">
+        <button class="btn-back" id="back-from-reindeer">← Menu</button>
+        <div class="game-options">
+          <div class="reindeer-char-picker" title="Choose your North Pole guide">
+            <button class="reindeer-char-btn active" data-reindeer-char="🦌" title="Rudolph">🦌</button>
+            <button class="reindeer-char-btn" data-reindeer-char="🎅" title="Santa">🎅</button>
+            <button class="reindeer-char-btn" data-reindeer-char="🧝" title="Elf">🧝</button>
+            <button class="reindeer-char-btn" data-reindeer-char="🐧" title="Penguin">🐧</button>
+          </div>
+          <div class="toggle-pills" title="Choose character types">
+            <button class="pill-btn active" id="reindeer-toggle-upper" title="Uppercase (A-Z)">ABC</button>
+            <button class="pill-btn active" id="reindeer-toggle-lower" title="Lowercase (a-z)">abc</button>
+            <button class="pill-btn" id="reindeer-toggle-numbers" title="Numbers (0-9)">123</button>
+          </div>
+          <button class="pill-btn" id="reindeer-new-btn">New Map ➔</button>
+        </div>
+      </div>
+      <div id="reindeer-stage">
+        <div class="reindeer-hud">
+          <span class="reindeer-title">Reach Santa's Workshop! 🎅</span>
+          <div class="suds-counter">
+            <span>❄️</span> <span id="reindeer-distance">Steps: 0</span>
+          </div>
+        </div>
+
+        <div id="reindeer-grid"></div>
+
+        <div class="stage-hint">⌨️ Press any glowing adjacent letter or number to hop through the snow!</div>
+      </div>
+    </section>
+
     <!-- ======================================================
          PUZZLE ROOM (grown-up puzzles)
          ====================================================== -->
@@ -578,6 +1058,13 @@
   <script src="js/games/sight.js"></script>
   <script src="js/games/carver.js"></script>
   <script src="js/games/treat.js"></script>
+  <script src="js/games/presents.js"></script>
+  <script src="js/games/grinch.js"></script>
+  <script src="js/games/tree.js"></script>
+  <script src="js/games/chimney.js"></script>
+  <script src="js/games/snowman.js"></script>
+  <script src="js/games/cookies.js"></script>
+  <script src="js/games/reindeer.js"></script>
   <script src="js/puzzles/sudoku-engine.js"></script>
   <script src="js/puzzles/sudoku.js"></script>
   <script src="js/app.js"></script>

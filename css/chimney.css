@@ -1,0 +1,295 @@
+/* =========================================
+   GAME 14: SANTA'S CHIMNEY DROP
+   ========================================= */
+#chimney-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 20%, #1e3a8a 0%, #0f172a 68%, #020617 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 12px 14px 48px;
+  gap: 8px;
+}
+
+.chimney-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 720px;
+  padding: 0 4px;
+  color: #f8fafc;
+}
+
+.chimney-street-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: #fef08a;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.chimney-score-badge {
+  background: rgba(255, 255, 255, 0.95);
+  color: #b91c1c;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* Night Sky + Rooftops Stage */
+#chimney-scene {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 5px solid #bae6fd;
+  background: linear-gradient(180deg, #0b1120 0%, #1e3a8a 58%, #334155 100%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+}
+
+.chimney-moon {
+  position: absolute;
+  top: 7%;
+  right: 8%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fef9c3;
+  box-shadow: 0 0 28px rgba(254, 240, 138, 0.75);
+  pointer-events: none;
+}
+
+.chimney-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 16%, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 26% 10%, #fef08a, transparent),
+    radial-gradient(2px 2px at 42% 22%, #fff, transparent),
+    radial-gradient(2px 2px at 58% 12%, #fef08a, transparent),
+    radial-gradient(2.5px 2.5px at 74% 18%, #fff, transparent),
+    radial-gradient(2px 2px at 20% 34%, #bae6fd, transparent),
+    radial-gradient(2px 2px at 66% 32%, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 88% 28%, #fef08a, transparent);
+}
+
+/* Santa's Flying Sleigh */
+#santa-sleigh {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  width: clamp(115px, 21%, 155px);
+  transform: translate(-50%, -50%);
+  transition: left 0.42s cubic-bezier(0.32, 1.15, 0.62, 1);
+  z-index: 12;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+}
+
+.sleigh-inner {
+  width: 100%;
+  transition: transform 0.16s ease;
+  animation: sleighHover 2.2s infinite ease-in-out alternate;
+}
+
+.sleigh-inner.facing-left {
+  transform: scaleX(-1);
+}
+
+@keyframes sleighHover {
+  0% { margin-top: 0; }
+  100% { margin-top: -7px; }
+}
+
+/* Falling Present Animation */
+.chimney-falling-gift {
+  position: absolute;
+  font-size: 2rem;
+  transform: translate(-50%, -50%);
+  z-index: 11;
+  pointer-events: none;
+  animation: giftDropIntoChimney 0.46s cubic-bezier(0.5, 0.05, 0.9, 0.4) forwards;
+}
+
+@keyframes giftDropIntoChimney {
+  0% { top: 23%; opacity: 1; transform: translate(-50%, -50%) scale(0.9) rotate(-10deg); }
+  75% { top: 53%; opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(12deg); }
+  100% { top: 61%; opacity: 0; transform: translate(-50%, -50%) scale(0.45) rotate(25deg); }
+}
+
+/* Row of Snowy Houses */
+#chimney-houses {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: 8px;
+  padding: 0 12px;
+  z-index: 5;
+}
+
+.chimney-house {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.18s ease;
+}
+
+.chimney-house:hover:not(.delivered) {
+  transform: translateY(-4px);
+}
+
+/* Brick Chimney with Letter Badge */
+.chimney-stack {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: repeating-linear-gradient(180deg, #991b1b 0 9px, #7f1d1d 9px 11px);
+  border: 2.5px solid #450a0a;
+  border-radius: 5px 5px 0 0;
+  margin-bottom: -8px;
+  margin-left: 26%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.chimney-stack::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  right: -5px;
+  height: 9px;
+  background: #f8fafc;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.chimney-badge {
+  position: relative;
+  z-index: 4;
+  background: #fef9c3;
+  color: #b91c1c;
+  border: 2.5px solid #dc2626;
+  border-radius: 10px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chimney-house.targeted .chimney-badge {
+  background: #fde047;
+  border-color: #16a34a;
+  color: #14532d;
+  transform: scale(1.16);
+}
+
+.chimney-house.delivered .chimney-badge {
+  background: #22c55e;
+  border-color: #ffffff;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+/* Snowy Roof & House Body */
+.house-roof {
+  width: 100%;
+  height: 34px;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 38%, #dc2626 42%, #991b1b 100%);
+  z-index: 2;
+}
+
+.house-body {
+  width: 88%;
+  height: 82px;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 6px;
+  border: 2px solid rgba(0, 0, 0, 0.22);
+  border-top: none;
+}
+
+.house-color-0 .house-body { background: #b45309; }
+.house-color-1 .house-body { background: #0f766e; }
+.house-color-2 .house-body { background: #7e22ce; }
+.house-color-3 .house-body { background: #be123c; }
+.house-color-4 .house-body { background: #1d4ed8; }
+
+.house-windows {
+  display: flex;
+  gap: 8px;
+}
+
+.house-window {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #1e293b;
+  border: 2px solid #f8fafc;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.chimney-house.delivered .house-window {
+  background: #fef08a;
+  box-shadow: 0 0 14px #facc15;
+}
+
+.house-door {
+  width: 22px;
+  height: 28px;
+  border-radius: 10px 10px 0 0;
+  background: #78350f;
+  border: 2px solid #fef3c7;
+  border-bottom: none;
+}
+
+.chimney-spark {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1.35rem;
+  z-index: 15;
+  animation: chimneySparkFly 0.6s ease-out forwards;
+}
+
+@keyframes chimneySparkFly {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .house-body { height: 64px; }
+  .house-window { width: 16px; height: 16px; }
+  .chimney-stack { width: 34px; height: 34px; }
+  .chimney-badge { min-width: 24px; height: 24px; font-size: 0.95rem; }
+}
