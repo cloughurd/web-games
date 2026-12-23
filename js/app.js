@@ -195,6 +195,7 @@ function switchView(game) {
   dom.sudokuGame.style.display = 'none';
 
   updateModeUI(isPuzzleView(game));
+  document.body.classList.toggle('fairies-wide', game === 'fairies');
 
   if (game === 'bubbles') {
     dom.bubblesGame.style.display = 'flex';

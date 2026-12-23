@@ -71,7 +71,7 @@ The home screen is organized into four collections — **🎈 Classic**, **🎃 
 ### 🌈 Fairy Adventures
 18. **🧚‍♀️ Rainbow Fairy Adventure**
     - Play as **Kirsty**, **Rachel**, or **Both Together** across 7 distinct randomized, keyboard-first levels to rescue all 7 Rainbow Fairies (**R**uby, **A**mber, **S**affron, **F**ern, **S**ky, **I**nky, **H**eather) and collect their rainbow gems.
-    - Includes 7 unique level styles: **Goblin Hedge Maze** (arrow keys), **Treehouse Ladder Climb** (arrow keys + bouncy mushroom), **Goblin Disguise Party** (meaningful starting letters), **Peek-a-Boo Meadow** (meaningful starting letters), **Lily Pad River Crossing** (counting `1–6`), **Frozen Waterfall Melt** (meaningful starting letters + spell `G-E-M`), and **Enchanted Fairy Match** (number keys `1–8`).
+    - Includes 7 unique level styles: **Goblin Hedge Maze** (arrow keys), **Treehouse Ladder Climb** (arrow keys + bouncy mushroom), **Goblin Disguise Party** (meaningful starting letters), **Peek-a-Boo Meadow** (meaningful starting letters), **Lily Pad River Crossing** (follow muddy goblin footprints + press `F`/`G` to hop onto the islands), **Frozen Waterfall Melt** (meaningful starting letters + spell `G-E-M`), and **Enchanted Fairy Match** (number keys `1–8`).
     - Culminates in **Jack Frost's Ice Castle Finale**, where you launch each fairy using **R O Y G B I V** and charge the Giant Rainbow Blast with **Spacebar**!
 
 ---

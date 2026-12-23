@@ -1193,48 +1193,85 @@ class RainbowFairyAdventure {
   }
 
   /* ==========================================================
-     MINI-GAME 5: LILY PAD RIVER CROSSING (NUMBER KEYS 1–6)
+     MINI-GAME 5: LILY PAD RIVER CROSSING (GOBLIN FOOTPRINTS + F/G ISLANDS)
      ========================================================== */
   initRiverLevel(fairy) {
-    // 6 columns: 1, 2, 3 -> Fairy Island, then 4, 5, 6 -> Gem Shore
+    // 6 lily-pad columns; each column has 3 distinct random digits (1-9),
+    // and ONE pad has muddy goblin footprints showing the safe path!
+    // pos: 0=Start, 1=col0, 2=col1, 3=col2, 4=Fairy Island (press F),
+    //      5=col3, 6=col4, 7=col5, 8=Gem Island (press G -> win!)
     const columns = [];
-    for (let step = 1; step <= 6; step++) {
-      const decoys = this.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9].filter(n => n !== step)).slice(0, 2);
-      const pads = this.shuffle([step, decoys[0], decoys[1]]);
-      columns.push({ target: step, pads });
+    for (let i = 0; i < 6; i++) {
+      const nums = this.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+      const target = nums[0];
+      const pads = this.shuffle(nums);
+      columns.push({ target, pads });
     }
 
     this.levelState = {
       type: 'river',
       fairy,
       columns,
-      step: 0, // 0 = left bank, 1..3 = col 0..2 (3 = Fairy Island), 4..6 = col 3..5 (6 = Gem)
+      pos: 0,
       foundFairy: false,
       splashKey: null,
-      toast: `Count across the lily pads! Press 1 to take your first hop!`
+      toast: `Follow the goblin's muddy footprints! Press the number on the footprint lily pad!`
     };
+  }
+
+  getRiverActiveCol(pos) {
+    if (pos === 0) return 0;
+    if (pos === 1) return 1;
+    if (pos === 2) return 2;
+    if (pos === 4) return 3;
+    if (pos === 5) return 4;
+    if (pos === 6) return 5;
+    return -1; // pos 3 = ready for Fairy Island (F), pos 7 = ready for Gem Island (G)
   }
 
   renderRiverLevel() {
     const s = this.levelState;
     const f = s.fairy;
-    const nextNum = s.step + 1;
-    const obj = s.foundFairy
-      ? `🐸 ${f.name} is hopping with you! Press ${nextNum} to reach the ${f.gemName}!`
-      : `🐸 Hop in order 1 → 2 → 3! Press ${nextNum} next!`;
+    const activeCol = this.getRiverActiveCol(s.pos);
+    const readyForFairyIsland = s.pos === 3;
+    const readyForGemIsland = s.pos === 7;
+
+    let obj = '';
+    let hintHtml = '';
+    if (readyForFairyIsland) {
+      obj = `🏝️ Made it across! Press F to hop onto ${f.name}'s Fairy Island!`;
+      hintHtml = `⌨️ Press <span class="fa-keycap fa-keycap-colored" style="background:${f.color}">F</span> (or <b>SPACE</b>) to hop onto <b>F</b>airy Island!`;
+    } else if (readyForGemIsland) {
+      obj = `💎 Almost there! Press G to hop onto the Gem Island!`;
+      hintHtml = `⌨️ Press <span class="fa-keycap fa-keycap-colored" style="background:${f.color}">G</span> (or <b>SPACE</b>) to hop onto the <b>G</b>em Island!`;
+    } else if (s.pos >= 8) {
+      obj = `🎉 You reached Gem Island and found the ${f.gemName}!`;
+      hintHtml = `✨ Hooray!!`;
+    } else {
+      obj = s.foundFairy
+        ? `🐾 Follow the goblin footprints with ${f.name} to reach the ${f.gemName}!`
+        : `🐾 Follow the goblin footprints across the lily pads to ${f.name}'s Island!`;
+      hintHtml = `⌨️ Spot the muddy goblin footprints in the glowing column and press its number!`;
+    }
+
+    const colPosMap = [1, 2, 3, 5, 6, 7];
 
     const renderCol = (colIdx) => {
       const col = s.columns[colIdx];
-      const isActiveCol = s.step === colIdx;
-      const isPastCol = s.step > colIdx;
+      const standingPos = colPosMap[colIdx];
+      const isActiveCol = activeCol === colIdx;
+      const isPastCol = s.pos > standingPos;
       const padsHtml = col.pads.map(num => {
-        const isCurrentPad = s.step === colIdx + 1 && num === col.target && colIdx !== 2;
+        const isFootprintPad = num === col.target;
+        const isCurrentPad = s.pos === standingPos && isFootprintPad;
         const isSplash = isActiveCol && s.splashKey === num;
         return `
-          <div class="fa-lily-pad ${isActiveCol ? 'active-col' : ''} ${isCurrentPad ? 'current-pad' : ''} ${isPastCol && !isCurrentPad ? 'past-pad' : ''} ${isSplash ? 'splash' : ''}"
+          <div class="fa-lily-pad ${isActiveCol ? 'active-col' : ''} ${isFootprintPad ? 'has-footprints' : ''} ${isCurrentPad ? 'current-pad' : ''} ${isPastCol && !isCurrentPad ? 'past-pad' : ''} ${isSplash ? 'splash' : ''}"
             data-col="${colIdx}" data-num="${num}">
             ${isCurrentPad
-              ? FairyArt.hero(this.save.hero, 38)
+              ? `${FairyArt.hero(this.save.hero, 46)}${s.foundFairy ? `<span class="fa-follower-mini">${FairyArt.fairy(f, 34)}</span>` : ''}`
+              : isFootprintPad
+              ? `<span class="fa-pad-num-badge">${num}</span>${FairyArt.goblinFootprints()}`
               : `<span class="fa-pad-num">${num}</span>`
             }
           </div>
@@ -1248,73 +1285,122 @@ class RainbowFairyAdventure {
       <div class="fa-status-toast">${s.toast}</div>
       <div class="fa-river-scene">
         <div class="fa-river-bank">
-          ${s.step === 0 ? FairyArt.hero(this.save.hero, 50) : '<span style="font-size:1.8rem">🌷</span>'}
-          <span style="font-family:var(--font-display);font-size:0.8rem;color:#14532d">Start</span>
+          ${s.pos === 0 ? FairyArt.hero(this.save.hero, 58) : '<span style="font-size:2rem">🌷</span>'}
+          <span style="font-family:var(--font-display);font-size:0.88rem;color:#14532d">Start</span>
         </div>
         ${renderCol(0)}
         ${renderCol(1)}
         ${renderCol(2)}
-        <div class="fa-river-island">
-          ${s.step === 3 ? FairyArt.hero(this.save.hero, 44) : ''}
-          ${!s.foundFairy || s.step === 3 ? FairyArt.fairy(f, 48) : '<span style="font-size:1.7rem">🌸</span>'}
-          <span style="font-family:var(--font-display);font-size:0.78rem;color:#14532d">${f.name}'s Isle</span>
+        <div class="fa-river-island ${readyForFairyIsland ? 'fa-island-ready' : ''}" id="fa-fairy-island">
+          ${readyForFairyIsland ? `<span class="fa-keycap fa-keycap-colored" style="background:${f.color}">F</span>` : ''}
+          ${s.pos === 4 ? FairyArt.hero(this.save.hero, 52) : ''}
+          ${!s.foundFairy || s.pos === 4 ? FairyArt.fairy(f, 54) : '<span style="font-size:1.9rem">🌸</span>'}
+          <span style="font-family:var(--font-display);font-size:0.86rem;color:#14532d">${f.name}'s Isle</span>
         </div>
         ${renderCol(3)}
         ${renderCol(4)}
         ${renderCol(5)}
-        <div class="fa-river-bank">
-          ${FairyArt.gem(f, 46)}
-          <span style="font-family:var(--font-display);font-size:0.78rem;color:#14532d">Gem!</span>
+        <div class="fa-river-bank ${readyForGemIsland ? 'fa-island-ready' : ''}" id="fa-gem-island">
+          ${readyForGemIsland ? `<span class="fa-keycap fa-keycap-colored" style="background:${f.color}">G</span>` : ''}
+          ${s.pos === 8 ? FairyArt.hero(this.save.hero, 52) : ''}
+          ${FairyArt.gem(f, 52)}
+          <span style="font-family:var(--font-display);font-size:0.86rem;color:#14532d">Gem Isle</span>
         </div>
       </div>
-      <div class="fa-key-hint-bar">
-        ⌨️ Press number key <span class="fa-keycap fa-keycap-colored" style="background:${f.color}">${nextNum}</span> to hop to the next lily pad!
-      </div>
+      <div class="fa-key-hint-bar">${hintHtml}</div>
     `;
 
     this.stageEl.querySelectorAll('.fa-lily-pad').forEach(el => {
       el.addEventListener('click', () => {
         const colIdx = parseInt(el.getAttribute('data-col'), 10);
-        if (colIdx === s.step) {
+        if (colIdx === activeCol) {
           this.handleRiverKey(el.getAttribute('data-num'));
         }
       });
     });
+
+    const fairyIsle = document.getElementById('fa-fairy-island');
+    if (fairyIsle) {
+      fairyIsle.addEventListener('click', () => {
+        if (s.pos === 3) this.handleRiverKey('F');
+      });
+    }
+
+    const gemIsle = document.getElementById('fa-gem-island');
+    if (gemIsle) {
+      gemIsle.addEventListener('click', () => {
+        if (s.pos === 7) this.handleRiverKey('G');
+      });
+    }
   }
 
   handleRiverKey(rawKey) {
     const s = this.levelState;
+    const upper = rawKey.toUpperCase();
+
+    // Explicit hop onto middle Fairy Island
+    if (s.pos === 3) {
+      if (upper === 'F' || rawKey === ' ' || rawKey === 'Enter') {
+        s.pos = 4;
+        s.foundFairy = true;
+        s.splashKey = null;
+        sound.playHop();
+        sound.playFairySparkle();
+        s.toast = `🧚 Hooray! ${s.fairy.name} hopped aboard! Follow the next goblin footprints across!`;
+        if (sound.isVoiceEnabled()) sound.speak(`Yay! You hopped onto Fairy Island and found ${s.fairy.name}!`);
+        this.renderRiverLevel();
+      } else {
+        sound.playBoop();
+        s.toast = `🏝️ Press F (for Fairy) or SPACE to hop onto ${s.fairy.name}'s Island!`;
+        this.renderRiverLevel();
+      }
+      return;
+    }
+
+    // Explicit hop onto final Gem Island
+    if (s.pos === 7) {
+      if (upper === 'G' || rawKey === ' ' || rawKey === 'Enter') {
+        s.pos = 8;
+        s.splashKey = null;
+        sound.playHop();
+        s.toast = `💎 You leaped onto Gem Island and grabbed the ${s.fairy.gemName}!`;
+        this.renderRiverLevel();
+        this.setTimer(() => this.completeCurrentLevel(), 380);
+      } else {
+        sound.playBoop();
+        s.toast = `💎 Press G (for Gem) or SPACE to leap onto Gem Island!`;
+        this.renderRiverLevel();
+      }
+      return;
+    }
+
+    // Normal lily pad hop in active column
     if (!/^[1-9]$/.test(rawKey)) return;
+    const activeCol = this.getRiverActiveCol(s.pos);
+    if (activeCol < 0) return;
+
     const num = parseInt(rawKey, 10);
-    const col = s.columns[s.step];
-    if (!col) return;
+    const col = s.columns[activeCol];
 
     if (num === col.target) {
       s.splashKey = null;
-      s.step += 1;
+      s.pos += 1;
       sound.playHop();
 
-      if (s.step === 3) {
-        s.foundFairy = true;
-        sound.playFairySparkle();
-        s.toast = `🧚 Splash-tastic! ${s.fairy.name} hopped aboard! Now press 4, 5, 6 for the ${s.fairy.gemName}!`;
-        if (sound.isVoiceEnabled()) sound.speak(`Yay! You reached ${s.fairy.name}! Now press 4!`);
-        this.renderRiverLevel();
-        return;
+      if (s.pos === 3) {
+        s.toast = `🏝️ You reached the edge! Now press F to hop onto ${s.fairy.name}'s Fairy Island!`;
+        if (sound.isVoiceEnabled()) sound.speak(`Press F to hop onto Fairy Island!`);
+      } else if (s.pos === 7) {
+        s.toast = `💎 One big leap left! Press G to jump onto Gem Island!`;
+        if (sound.isVoiceEnabled()) sound.speak(`Press G to hop onto Gem Island!`);
+      } else {
+        s.toast = `🐾 Nice hop onto ${num}! Spot the next muddy goblin footprints!`;
       }
-
-      if (s.step >= 6) {
-        s.toast = `🎉 You hopped all the way across to the ${s.fairy.gemName}!`;
-        this.completeCurrentLevel();
-        return;
-      }
-
-      s.toast = `🐸 Nice hop onto ${num}! Next, press ${s.step + 1}!`;
       this.renderRiverLevel();
     } else {
       s.splashKey = num;
       sound.playBoop();
-      s.toast = `🐸 Ribbit! That pad is wobbly—press ${col.target} to hop safely!`;
+      s.toast = `🐸 Ribbit! No footprints on ${num}—look for the muddy goblin footprints!`;
       this.renderRiverLevel();
     }
   }
@@ -1614,13 +1700,13 @@ class RainbowFairyAdventure {
   }
 
   /* ==========================================================
-     JACK FROST ICE CASTLE FINALE (ROYGBIV KEYS + SPACEBAR)
+     JACK FROST ICE CASTLE FINALE (ROYGBIV KEYS + SWEEPING RAINBOW BEAM)
      ========================================================== */
   startBoss() {
     this.clearTimers();
     this.view = 'boss';
     this.bossState = {
-      phase: 'towers', // 'towers' -> 'rainbow' -> 'won'
+      phase: 'towers', // 'towers' -> 'rainbow' -> 'sweeping' -> 'won'
       blastedKeys: [],
       shootingKey: null,
       beamColor: null,
@@ -1639,10 +1725,18 @@ class RainbowFairyAdventure {
 
   renderBoss() {
     const b = this.bossState;
+    const sweeping = b.phase === 'sweeping';
     const defeated = b.phase === 'won';
+    const castleBloomed = sweeping || defeated;
 
     const beamStyle = b.beamColor
-      ? `background: radial-gradient(circle at 50% 45%, ${b.beamColor}cc 0%, transparent 72%);`
+      ? `background: radial-gradient(circle at 50% 45%, ${b.beamColor}bb 0%, transparent 72%);`
+      : '';
+
+    const rainbowBeamSvg = (b.phase === 'rainbow' && b.charge > 0)
+      ? FairyArt.rainbowBeam(b.charge, b.maxCharge, false)
+      : sweeping
+      ? FairyArt.rainbowBeam(b.maxCharge, b.maxCharge, true)
       : '';
 
     let bottomControls = '';
@@ -1654,37 +1748,42 @@ class RainbowFairyAdventure {
           <div class="fa-boss-fairy-card ${fired ? 'fired' : ''} ${shooting ? 'shooting' : ''}"
             style="--bf-color:${f.color}" data-key="${f.key}">
             <span class="fa-keycap fa-keycap-colored" style="background:${f.color}">${f.key}</span>
-            ${FairyArt.fairy(f, 44)}
+            ${FairyArt.fairy(f, 48)}
             <div class="fa-boss-fairy-label">${f.colorName}<br>${f.name}</div>
           </div>
         `;
       }).join('');
       bottomControls = `<div class="fa-boss-fairies">${fairiesHtml}</div>`;
-    } else if (b.phase === 'rainbow') {
+    } else if (b.phase === 'rainbow' || sweeping) {
       const pct = Math.round((b.charge / b.maxCharge) * 100);
       bottomControls = `
         <div class="fa-rainbow-charge-box">
-          <div style="font-family:var(--font-display);font-size:1.15rem;color:#7e22ce">
-            🌈 All 7 Fairies linked hands! Charge the Giant Rainbow Blast! (${b.charge}/${b.maxCharge})
+          <div style="font-family:var(--font-display);font-size:1.18rem;color:#7e22ce">
+            ${sweeping
+              ? '🌈 RAINBOW POWER UNLEASHED!! Bye-bye, Jack Frost!!'
+              : `🌈 All 7 Fairies linked hands! Charge the Giant Rainbow Beam! (${b.charge}/${b.maxCharge})`
+            }
           </div>
           <div class="fa-charge-track">
             <div class="fa-charge-fill" style="width:${pct}%"></div>
           </div>
-          <button class="fa-primary-btn fa-castle-btn" id="fa-boss-blast-btn">
-            🌈 RAINBOW BLAST! <span class="fa-keycap">SPACE</span>
-          </button>
+          ${sweeping ? '' : `
+            <button class="fa-primary-btn fa-castle-btn" id="fa-boss-blast-btn">
+              🌈 RAINBOW BLAST! <span class="fa-keycap">SPACE</span>
+            </button>
+          `}
         </div>
       `;
     } else {
       bottomControls = `
         <div class="fa-victory-card">
           <div class="fa-win-art-row">
-            ${FairyArt.hero(this.save.hero, 60)}
-            ${RAINBOW_FAIRIES.map(f => FairyArt.gem(f, 32)).join('')}
+            ${FairyArt.hero(this.save.hero, 64)}
+            ${RAINBOW_FAIRIES.map(f => FairyArt.gem(f, 34)).join('')}
           </div>
           <div class="fa-victory-title">🌈 Hooray! Fairyland is Saved! 👑</div>
           <p style="font-weight:700;color:#475569;margin:0">
-            ${this.heroName()} and all 7 Rainbow Fairies kicked Jack Frost out of the palace! (+10 ⭐)
+            ${this.heroName()} and all 7 Rainbow Fairies swept Jack Frost right out of the palace! (+10 ⭐)
           </p>
           <div class="fa-map-actions">
             <button class="fa-primary-btn" id="fa-play-again">🎲 Play a New Shuffled Adventure! <span class="fa-keycap">SPACE</span></button>
@@ -1697,7 +1796,9 @@ class RainbowFairyAdventure {
     const obj = b.phase === 'towers'
       ? `Press R, O, Y, G, B, I, V to blast all 7 ice towers! (${b.blastedKeys.length}/7)`
       : b.phase === 'rainbow'
-      ? `Press SPACE to blast Jack Frost away!`
+      ? `Press SPACE to sweep Jack Frost away with the Rainbow Beam!`
+      : sweeping
+      ? `🌈 WHOOSH!! Rainbow Beam sweeping Jack Frost away!!`
       : `👑 Jack Frost is gone! The Fairy Palace is blooming!`;
 
     this.stageEl.innerHTML = `
@@ -1709,16 +1810,23 @@ class RainbowFairyAdventure {
         <div class="fa-objective-pill">${obj}</div>
       </div>
 
-      <div class="fa-boss-stage ${defeated ? 'palace-won' : ''}">
+      <div class="fa-boss-stage ${castleBloomed ? 'palace-won' : ''}">
         <div class="fa-boss-beam ${b.beamColor ? 'firing' : ''}" style="${beamStyle}"></div>
 
         <div class="fa-boss-arena">
-          ${FairyArt.hero(this.save.hero, 62)}
-          ${FairyArt.iceCastle(b.blastedKeys, defeated)}
-          <div class="fa-jack-holder ${b.jackHit ? 'hit-shake' : ''} ${defeated ? 'blasted-off' : ''}">
-            <div class="fa-jack-speech">${b.jackSpeech}</div>
-            ${FairyArt.jackFrost(b.jackMood, 118)}
+          <div class="fa-boss-hero-slot">
+            ${FairyArt.hero(this.save.hero, 74)}
           </div>
+          <div class="fa-boss-castle-slot">
+            ${FairyArt.iceCastle(b.blastedKeys, castleBloomed)}
+          </div>
+          <div class="fa-jack-slot">
+            <div class="fa-jack-holder ${b.jackHit && !sweeping ? 'hit-shake' : ''} ${sweeping ? 'sweeping-away' : defeated ? 'blasted-off' : ''}">
+              <div class="fa-jack-speech">${b.jackSpeech}</div>
+              ${FairyArt.jackFrost(b.jackMood, 128)}
+            </div>
+          </div>
+          ${rainbowBeamSvg}
         </div>
 
         ${bottomControls}
@@ -1727,8 +1835,8 @@ class RainbowFairyAdventure {
       <div class="fa-key-hint-bar">
         ${b.phase === 'towers'
           ? '⌨️ Press <b>R · O · Y · G · B · I · V</b> (in any order!) to launch each Rainbow Fairy!'
-          : b.phase === 'rainbow'
-          ? '⌨️ Tap <b>SPACEBAR</b> to charge the Giant Rainbow Beam!'
+          : b.phase === 'rainbow' || sweeping
+          ? '⌨️ Tap <b>SPACEBAR</b> to grow the Giant Rainbow Beam and sweep Jack Frost off screen!'
           : '⌨️ Press <b>SPACEBAR</b> to start a brand-new shuffled fairy adventure!'
         }
       </div>
@@ -1743,7 +1851,7 @@ class RainbowFairyAdventure {
     } else if (b.phase === 'rainbow') {
       const btn = document.getElementById('fa-boss-blast-btn');
       if (btn) btn.addEventListener('click', () => this.handleBossKey(' '));
-    } else {
+    } else if (defeated) {
       const again = document.getElementById('fa-play-again');
       if (again) again.addEventListener('click', () => this.startNewRound(true));
       const mapBtn = document.getElementById('fa-victory-map');
@@ -1786,11 +1894,11 @@ class RainbowFairyAdventure {
         b.jackHit = false;
         if (b.blastedKeys.length >= 7) {
           b.phase = 'rainbow';
-          b.jackSpeech = 'N-no! Not the Giant Rainbow Blast!';
+          b.jackSpeech = 'N-no! Not the Giant Rainbow Beam!';
           if (sound.isVoiceEnabled()) sound.speak('All 7 fairies ready! Press Spacebar to blast Jack Frost away!');
         }
         this.renderBoss();
-      }, 480);
+      }, 460);
     } else if (b.phase === 'rainbow') {
       if (rawKey !== ' ' && rawKey !== 'Enter') return;
       b.charge += 1;
@@ -1799,21 +1907,29 @@ class RainbowFairyAdventure {
       sound.playFairySparkle();
 
       if (b.charge >= b.maxCharge) {
-        b.phase = 'won';
+        b.phase = 'sweeping';
         b.jackMood = 'defeated';
         b.jackSpeech = 'Brrrr! I’ll be baaaack!';
         this.save.roundsWon += 1;
         this.persistSave();
         updateStars(10);
         sound.playRainbowBlast();
-        this.setTimer(() => sound.playFanfare(), 220);
-        showBanner('Fairyland Saved! 🌈👑');
+        this.setTimer(() => sound.playFanfare(), 260);
+        showBanner('Rainbow Blast!! 🌈👑');
         if (sound.isVoiceEnabled()) {
-          sound.speak('Hooray! You kicked Jack Frost out of the castle and saved Fairyland!');
+          sound.speak('Hooray! You blasted Jack Frost right out of the castle and saved Fairyland!');
         }
         this.renderBoss();
+
+        // Let the sweeping rainbow beam launch Jack Frost off screen before showing the victory card
+        this.setTimer(() => {
+          b.phase = 'won';
+          b.beamColor = null;
+          b.jackHit = false;
+          this.renderBoss();
+        }, 1050);
       } else {
-        b.jackSpeech = ['W-whoa!', 'It’s too bright!', 'My ice crown!', 'Brrrr! Help!'][b.charge - 1] || 'Whoa!';
+        b.jackSpeech = ['W-whoa!', 'It’s getting closer!', 'My ice crown!', 'Brrrr! Too bright!'][b.charge - 1] || 'Whoa!';
         this.renderBoss();
         this.setTimer(() => {
           b.beamColor = null;

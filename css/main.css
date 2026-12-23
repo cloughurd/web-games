@@ -672,6 +672,23 @@
     }
 
 
+    /* Expanded Play Area for Rainbow Fairy Adventure */
+    body.fairies-wide header {
+      max-width: min(1260px, 96vw);
+      padding: 8px 20px;
+    }
+
+    body.fairies-wide main {
+      max-width: min(1260px, 96vw);
+      padding: 4px 16px 14px;
+    }
+
+    body.fairies-wide #fairies-game.game-viewport {
+      height: calc(100vh - 80px);
+      min-height: 560px;
+      max-height: none;
+    }
+
     /* Responsive */
     @media (max-width: 600px) {
       .equation-container { font-size: 3rem; }

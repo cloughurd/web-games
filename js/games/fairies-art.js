@@ -425,5 +425,69 @@ const FairyArt = {
         <ellipse cx="168" cy="168" rx="164" ry="12" fill="${defeated ? '#86efac' : '#bae6fd'}"/>
       </svg>
     `;
+  },
+
+  /* Muddy comical goblin footprints pointing right across lily pads */
+  goblinFootprints() {
+    return `
+      <svg viewBox="0 0 64 38" class="fa-footprints-svg" aria-label="Goblin footprints">
+        <!-- Left muddy boot/foot print -->
+        <g transform="rotate(-10 18 14)">
+          <ellipse cx="17" cy="15" rx="9" ry="5.5" fill="#713f12" stroke="#422006" stroke-width="1.6"/>
+          <circle cx="27" cy="10" r="2.6" fill="#713f12"/>
+          <circle cx="29" cy="15" r="2.3" fill="#713f12"/>
+          <circle cx="27" cy="20" r="2" fill="#713f12"/>
+        </g>
+        <!-- Right muddy boot/foot print -->
+        <g transform="rotate(8 43 26)">
+          <ellipse cx="41" cy="25" rx="9" ry="5.5" fill="#713f12" stroke="#422006" stroke-width="1.6"/>
+          <circle cx="51" cy="20" r="2.6" fill="#713f12"/>
+          <circle cx="53" cy="25" r="2.3" fill="#713f12"/>
+          <circle cx="51" cy="30" r="2" fill="#713f12"/>
+        </g>
+        <!-- Tiny green goblin mud drips -->
+        <circle cx="8" cy="25" r="2" fill="#84cc16" opacity="0.85"/>
+        <circle cx="32" cy="8" r="1.8" fill="#84cc16" opacity="0.85"/>
+      </svg>
+    `;
+  },
+
+  /* Sweeping 7-color Rainbow Beam across the Boss Arena */
+  rainbowBeam(charge = 0, maxCharge = 5, fullSweep = false) {
+    if (!fullSweep && charge <= 0) return '';
+    const ratio = fullSweep ? 1 : Math.min(0.86, (charge / maxCharge) * 0.82);
+    const endX = Math.round(115 + ratio * 790);
+    const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#6366f1', '#a855f7'];
+    const bandH = fullSweep ? 13 : 9;
+    const baseY = fullSweep ? 82 : 104;
+
+    const bands = colors.map((c, idx) => {
+      const y = baseY + idx * bandH;
+      const midX = Math.round((115 + endX) / 2);
+      const wave = fullSweep ? -24 : -10;
+      return `<path d="M 105 ${y} Q ${midX} ${y + wave} ${endX} ${y - 8}"
+        fill="none" stroke="${c}" stroke-width="${bandH + 1}" stroke-linecap="round" opacity="0.94"/>`;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 920 220" preserveAspectRatio="none"
+        class="fa-rainbow-beam-svg ${fullSweep ? 'full-sweep' : 'charging-beam'}" aria-hidden="true">
+        <defs>
+          <filter id="faBeamGlow">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#faBeamGlow)">${bands}</g>
+        <!-- Sparkle burst at the leading tip of the beam -->
+        <g transform="translate(${endX}, ${baseY + bandH * 3 - 8})">
+          <polygon points="0,-26 7,-8 26,-6 11,6 16,25 0,14 -16,25 -11,6 -26,-6 -7,-8"
+            fill="#fef08a" stroke="#ffffff" stroke-width="2"/>
+          <circle cx="-18" cy="-18" r="5" fill="#ffffff"/>
+          <circle cx="18" cy="18" r="4" fill="#fbcfe8"/>
+        </g>
+      </svg>
+    `;
   }
 };
+
