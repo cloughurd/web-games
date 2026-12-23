@@ -312,6 +312,13 @@
       background: linear-gradient(180deg, #fff 0%, #fffbeb 100%);
     }
 
+    .card-fairies {
+      border-color: #f472b6;
+    }
+    .card-fairies:hover {
+      background: linear-gradient(180deg, #fff 0%, #fdf2f8 100%);
+    }
+
     /* Home Screen Category Hub & Sub-menu Navigation */
     #category-hub,
     #category-games-view {
@@ -328,8 +335,8 @@
 
     .category-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
       width: 100%;
       margin-top: 8px;
     }
@@ -375,6 +382,13 @@
       background: linear-gradient(180deg, #fff 0%, #fef2f2 100%);
     }
 
+    .cat-fairies {
+      border-color: #f472b6;
+    }
+    .cat-fairies:hover {
+      background: linear-gradient(180deg, #fff 0%, #fdf4ff 100%);
+    }
+
     .cat-count-badge {
       background: #f1f5f9;
       color: #475569;
@@ -387,6 +401,7 @@
     .cat-classic .cat-count-badge { background: #dbeafe; color: #1d4ed8; }
     .cat-halloween .cat-count-badge { background: #ffedd5; color: #c2410c; }
     .cat-christmas .cat-count-badge { background: #fee2e2; color: #b91c1c; }
+    .cat-fairies .cat-count-badge { background: #fce7f3; color: #be185d; }
 
     .btn-cat-classic {
       background: linear-gradient(45deg, #3b82f6, #06b6d4);
@@ -396,6 +411,9 @@
     }
     .btn-cat-christmas {
       background: linear-gradient(45deg, #ef4444, #16a34a);
+    }
+    .btn-cat-fairies {
+      background: linear-gradient(45deg, #ec4899, #8b5cf6, #38bdf8);
     }
 
     .category-nav-bar {
@@ -446,6 +464,11 @@
 
     .category-tab.active[data-cat="christmas"] {
       background: #dc2626;
+      color: white;
+    }
+
+    .category-tab.active[data-cat="fairies"] {
+      background: linear-gradient(45deg, #ec4899, #8b5cf6);
       color: white;
     }
 
@@ -549,6 +572,10 @@
 
     .btn-play-reindeer {
       background: linear-gradient(45deg, #dc2626, #15803d);
+    }
+
+    .btn-play-fairies {
+      background: linear-gradient(45deg, #ec4899, #8b5cf6, #38bdf8);
     }
 
     /* Common Game Header & Controls */

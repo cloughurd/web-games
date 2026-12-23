@@ -619,6 +619,74 @@
         osc.stop(now + 0.12);
       }
 
+      playFairySparkle() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Shimmering fairy harp glissando
+        const freqs = [659.25, 783.99, 987.77, 1318.51, 1567.98, 1975.53];
+        freqs.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = now + i * 0.045;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, start);
+          gain.gain.setValueAtTime(0.18, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.32);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.34);
+        });
+      }
+
+      playGoblinGiggle() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Silly bouncy 3-note cartoon goblin giggle
+        const notes = [380, 480, 340, 520];
+        notes.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = now + i * 0.055;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, start);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.18, start + 0.045);
+          gain.gain.setValueAtTime(0.22, start);
+          gain.gain.exponentialRampToValueAtTime(0.005, start + 0.052);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.055);
+        });
+      }
+
+      playRainbowBlast() {
+        if (!this.isFxEnabled()) return;
+        this.initContext();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Sweeping magical 7-note rainbow power chord
+        const freqs = [392.00, 493.88, 587.33, 783.99, 987.77, 1174.66, 1567.98];
+        freqs.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const start = now + i * 0.05;
+          osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, start);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.03, start + 0.45);
+          gain.gain.setValueAtTime(0.24, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.56);
+        });
+      }
+
       speak(text, force = false) {
         if (this.mode === 'off' || !('speechSynthesis' in window)) return;
         if (!force && !this.isVoiceEnabled()) return;

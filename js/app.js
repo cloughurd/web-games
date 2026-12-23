@@ -19,6 +19,10 @@ const CATEGORY_META = {
   christmas: {
     title: '🎄 Christmas Games',
     subtitle: 'Festive holiday games with presents, the Grinch, Santa & snowmen!'
+  },
+  fairies: {
+    title: '🌈 Fairy Adventures',
+    subtitle: 'Join Kirsty & Rachel to rescue the 7 Rainbow Fairies and stop Jack Frost!'
   }
 };
 
@@ -39,7 +43,8 @@ const GAME_CATEGORY = {
   chimney: 'christmas',
   snowman: 'christmas',
   cookies: 'christmas',
-  reindeer: 'christmas'
+  reindeer: 'christmas',
+  fairies: 'fairies'
 };
 
 const dom = {
@@ -73,6 +78,7 @@ const dom = {
   snowmanGame: document.getElementById('snowman-game'),
   cookiesGame: document.getElementById('cookies-game'),
   reindeerGame: document.getElementById('reindeer-game'),
+  fairiesGame: document.getElementById('fairies-game'),
   puzzleMenu: document.getElementById('puzzle-menu'),
   sudokuGame: document.getElementById('sudoku-game'),
   modeToggle: document.getElementById('mode-toggle'),
@@ -158,6 +164,7 @@ function switchView(game) {
   snowmanGame.stop();
   cookiesGame.stop();
   reindeerGame.stop();
+  fairiesGame.stop();
   sudokuGame.stop();
 
   state.currentGame = game;
@@ -183,6 +190,7 @@ function switchView(game) {
   dom.snowmanGame.style.display = 'none';
   dom.cookiesGame.style.display = 'none';
   dom.reindeerGame.style.display = 'none';
+  dom.fairiesGame.style.display = 'none';
   dom.puzzleMenu.style.display = 'none';
   dom.sudokuGame.style.display = 'none';
 
@@ -239,6 +247,9 @@ function switchView(game) {
   } else if (game === 'reindeer') {
     dom.reindeerGame.style.display = 'flex';
     reindeerGame.start();
+  } else if (game === 'fairies') {
+    dom.fairiesGame.style.display = 'flex';
+    fairiesGame.start();
   } else if (game === 'puzzles') {
     dom.puzzleMenu.style.display = 'flex';
     renderPuzzleMenu();
@@ -323,6 +334,7 @@ dom.fullscreenToggle.addEventListener('click', () => {
 document.getElementById('select-cat-classic').addEventListener('click', () => openCategory('classic'));
 document.getElementById('select-cat-halloween').addEventListener('click', () => openCategory('halloween'));
 document.getElementById('select-cat-christmas').addEventListener('click', () => openCategory('christmas'));
+document.getElementById('select-cat-fairies').addEventListener('click', () => openCategory('fairies'));
 document.getElementById('back-to-categories').addEventListener('click', () => openCategory(null));
 
 dom.categoryTabs.forEach(tab => {
@@ -349,6 +361,7 @@ document.getElementById('select-chimney').addEventListener('click', () => switch
 document.getElementById('select-snowman').addEventListener('click', () => switchView('snowman'));
 document.getElementById('select-cookies').addEventListener('click', () => switchView('cookies'));
 document.getElementById('select-reindeer').addEventListener('click', () => switchView('reindeer'));
+document.getElementById('select-fairies').addEventListener('click', () => switchView('fairies'));
 
 document.getElementById('back-from-bubbles').addEventListener('click', () => switchView(null));
 document.getElementById('back-from-math').addEventListener('click', () => switchView(null));
@@ -367,6 +380,7 @@ document.getElementById('back-from-chimney').addEventListener('click', () => swi
 document.getElementById('back-from-snowman').addEventListener('click', () => switchView(null));
 document.getElementById('back-from-cookies').addEventListener('click', () => switchView(null));
 document.getElementById('back-from-reindeer').addEventListener('click', () => switchView(null));
+document.getElementById('back-from-fairies').addEventListener('click', () => switchView(null));
 
 dom.brandHome.addEventListener('click', () => {
   if (isPuzzleView(state.currentGame)) {
@@ -423,6 +437,8 @@ window.addEventListener('keydown', (e) => {
     cookiesGame.handleKeyPress(e.key);
   } else if (state.currentGame === 'reindeer') {
     reindeerGame.handleKeyPress(e.key);
+  } else if (state.currentGame === 'fairies') {
+    fairiesGame.handleKeyPress(e.key);
   } else if (state.currentGame === 'sudoku') {
     sudokuGame.handleKeyDown(e);
   }
@@ -434,6 +450,7 @@ const validGames = [
   'bubbles', 'math', 'suds', 'map', 'connect', 'phonics', 'caterpillar', 'sight',
   'carver', 'treat',
   'presents', 'grinch', 'tree', 'chimney', 'snowman', 'cookies', 'reindeer',
+  'fairies',
   'puzzles', 'sudoku'
 ];
 if (CATEGORY_META[initialHash]) {

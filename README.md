@@ -8,7 +8,7 @@ Playable on any modern computer, iPad, or tablet with zero setup or build tools 
 
 ## 🎮 Games Included
 
-The home screen is organized into three collections — **🎈 Classic**, **🎃 Halloween**, and **🎄 Christmas** — with quick tabs to switch between them.
+The home screen is organized into four collections — **🎈 Classic**, **🎃 Halloween**, **🎄 Christmas**, and **🌈 Fairy Adventures** — with quick tabs to switch between them.
 
 ### 🎈 Classic Games
 1. **🫧 Bubble Pop**
@@ -67,6 +67,12 @@ The home screen is organized into three collections — **🎈 Classic**, **🎃
     - Holiday addition game (sums $\le 9$) with plates of gingerbread cookies, peppermint candies, cupcakes, and hot cocoa for Santa!
 17. **🦌 Reindeer Express**
     - Choose your North Pole guide (🦌 Rudolph, 🎅 Santa, 🧝 Elf, 🐧 Penguin) and hop across the snowy grid collecting bells and treats to reach Santa's Workshop!
+
+### 🌈 Fairy Adventures
+18. **🧚‍♀️ Rainbow Fairy Adventure**
+    - Play as **Kirsty**, **Rachel**, or **Both Together** across 7 distinct randomized, keyboard-first levels to rescue all 7 Rainbow Fairies (**R**uby, **A**mber, **S**affron, **F**ern, **S**ky, **I**nky, **H**eather) and collect their rainbow gems.
+    - Includes 7 unique level styles: **Goblin Hedge Maze** (arrow keys), **Treehouse Ladder Climb** (arrow keys + bouncy mushroom), **Goblin Disguise Party** (meaningful starting letters), **Peek-a-Boo Meadow** (meaningful starting letters), **Lily Pad River Crossing** (counting `1–6`), **Frozen Waterfall Melt** (meaningful starting letters + spell `G-E-M`), and **Enchanted Fairy Match** (number keys `1–8`).
+    - Culminates in **Jack Frost's Ice Castle Finale**, where you launch each fairy using **R O Y G B I V** and charge the Giant Rainbow Blast with **Spacebar**!
 
 ---
 

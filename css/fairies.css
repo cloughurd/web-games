@@ -1,0 +1,1334 @@
+/* ==========================================================
+   RAINBOW FAIRY ADVENTURE STYLES
+   ========================================================== */
+
+#fairies-game {
+  background: linear-gradient(180deg, #eff6ff 0%, #fdf4ff 48%, #f0fdf4 100%);
+  border-color: #f9a8d4;
+}
+
+.fa-top-bar {
+  background: linear-gradient(90deg, #fff1f2 0%, #fefce8 35%, #ecfdf5 65%, #f5f3ff 100%);
+  border-bottom: 2px solid #fbcfe8;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+}
+
+.fa-top-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 7-Gem Rainbow Progress Strip in Top Bar */
+.fa-gem-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 4px 10px;
+  border-radius: 22px;
+  border: 2px solid #e9d5ff;
+  box-shadow: 0 2px 6px rgba(147, 51, 234, 0.08);
+}
+
+.fa-gem-slot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  border: 2px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+.fa-gem-slot:hover {
+  transform: scale(1.12);
+}
+
+.fa-gem-slot.done {
+  border-color: transparent;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.fa-gem-slot.current {
+  box-shadow: 0 0 0 3px #f472b6;
+  transform: scale(1.1);
+}
+
+.fa-castle-slot {
+  width: 30px;
+  height: 28px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border: 2px solid #bae6fd;
+  background: #e0f2fe;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s;
+}
+
+.fa-castle-slot.unlocked {
+  opacity: 1;
+  border-color: #f472b6;
+  background: linear-gradient(135deg, #fef08a, #fbcfe8);
+  animation: faPulseGlow 1.5s infinite ease-in-out;
+}
+
+.fa-hero-picker {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 20px;
+  gap: 2px;
+}
+
+.fa-hero-btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.78rem;
+  border: none;
+  background: transparent;
+  color: #475569;
+  padding: 5px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.fa-hero-btn.active {
+  background: linear-gradient(45deg, #ec4899, #a855f7);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(168, 85, 247, 0.35);
+}
+
+.fa-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 16px 16px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 10px;
+}
+
+/* Shared Hero Duo & SVG polish */
+.fa-hero-duo {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: -6px;
+}
+
+.fa-hero-duo svg:last-child {
+  margin-left: -10px;
+}
+
+.fa-svg {
+  display: inline-block;
+  vertical-align: middle;
+  filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.14));
+}
+
+.fa-fairy-svg {
+  animation: faFloat 2.1s ease-in-out infinite;
+}
+
+.fa-gem-svg {
+  animation: faGemSparkle 1.9s ease-in-out infinite;
+}
+
+/* Objective & Prompt Header inside every level */
+.fa-level-hud {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  padding: 8px 16px;
+  border: 3px solid var(--fa-accent, #ec4899);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+  flex-wrap: wrap;
+}
+
+.fa-level-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fa-level-badge {
+  font-family: var(--font-display);
+  color: #fff;
+  background: var(--fa-accent, #ec4899);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.fa-level-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #312e81;
+}
+
+.fa-objective-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: #1e293b;
+  background: #fdf4ff;
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: 2px solid #f5d0fe;
+}
+
+.fa-status-toast {
+  min-height: 26px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #6d28d9;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+/* Crisp Tactile Keyboard Keycap Badges */
+.fa-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #1e293b;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 2.5px solid #64748b;
+  box-shadow: 0 4px 0 #475569, 0 5px 10px rgba(0, 0, 0, 0.12);
+  user-select: none;
+}
+
+.fa-keycap-colored {
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28), 0 5px 10px rgba(0, 0, 0, 0.15);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.fa-key-hint-bar {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 2px solid #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.fa-word-label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #334155;
+  margin-top: 2px;
+}
+
+.fa-word-label .fa-first-letter {
+  color: #db2777;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ==========================================================
+   OVERWORLD RAINBOW MAP
+   ========================================================== */
+.fa-map-wrap {
+  width: 100%;
+  max-width: 840px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fa-map-banner {
+  text-align: center;
+}
+
+.fa-map-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.9));
+}
+
+.fa-map-sub {
+  font-weight: 700;
+  color: #475569;
+  font-size: 1rem;
+}
+
+.fa-rainbow-scene {
+  width: 100%;
+  background: linear-gradient(180deg, #dbeafe 0%, #f0f9ff 52%, #dcfce7 53%, #bbf7d0 100%);
+  border-radius: 24px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 26px rgba(59, 130, 246, 0.14);
+  padding: 12px 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.fa-rainbow-arch-svg {
+  width: 100%;
+  max-height: 155px;
+  display: block;
+}
+
+.fa-map-nodes {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: -12px;
+  position: relative;
+  z-index: 2;
+}
+
+.fa-map-node {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 18px;
+  padding: 8px 4px 10px;
+  border: 3px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+}
+
+.fa-map-node:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.fa-map-node.next-stop {
+  border-color: var(--node-color, #ec4899);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.25), 0 8px 18px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px);
+}
+
+.fa-map-node.done {
+  border-color: var(--node-color, #22c55e);
+  background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+}
+
+.fa-node-name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: #1e293b;
+}
+
+.fa-node-game {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.fa-node-check {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  background: #22c55e;
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.fa-map-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.fa-primary-btn {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: #ffffff;
+  background: linear-gradient(45deg, #ec4899, #8b5cf6);
+  border: none;
+  border-radius: 26px;
+  padding: 11px 24px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fa-primary-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 22px rgba(139, 92, 246, 0.42);
+}
+
+.fa-castle-btn {
+  background: linear-gradient(45deg, #0284c7, #6366f1, #ec4899);
+  animation: faPulseGlow 1.7s infinite ease-in-out;
+}
+
+.fa-secondary-btn {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: #475569;
+  background: #ffffff;
+  border: 2.5px solid #cbd5e1;
+  border-radius: 22px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.fa-secondary-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.fa-trophy-pill {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  background: #fef9c3;
+  color: #a16207;
+  border: 2px solid #fde047;
+  padding: 4px 12px;
+  border-radius: 18px;
+}
+
+/* ==========================================================
+   MINI-GAME 1: GOBLIN HEDGE MAZE (ARROW KEYS)
+   ========================================================== */
+.fa-maze-grid {
+  display: grid;
+  background: #dcfce7;
+  border: 6px solid #15803d;
+  border-radius: 20px;
+  box-shadow: 0 10px 26px rgba(21, 128, 61, 0.22);
+  overflow: hidden;
+  padding: 4px;
+  background-image: radial-gradient(#bbf7d0 18%, transparent 18%);
+  background-size: 24px 24px;
+}
+
+.fa-maze-cell {
+  width: 68px;
+  height: 64px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.fa-maze-cell.wall-n { border-top: 5px solid #166534; }
+.fa-maze-cell.wall-s { border-bottom: 5px solid #166534; }
+.fa-maze-cell.wall-w { border-left: 5px solid #166534; }
+.fa-maze-cell.wall-e { border-right: 5px solid #166534; }
+
+.fa-maze-cell.visited::after {
+  content: '✦';
+  position: absolute;
+  font-size: 0.72rem;
+  color: #f472b6;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.fa-maze-cell.has-entity::after {
+  display: none;
+}
+
+.fa-maze-cell.gem-locked {
+  background: rgba(186, 230, 253, 0.72);
+}
+
+.fa-cell-lock-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-size: 0.9rem;
+}
+
+.fa-follower-mini {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  transform: scale(0.55);
+  pointer-events: none;
+}
+
+/* ==========================================================
+   MINI-GAME 2: TREEHOUSE LADDER CLIMB (ARROW KEYS)
+   ========================================================== */
+.fa-ladder-board {
+  width: 100%;
+  max-width: 620px;
+  background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 58%, #dcfce7 100%);
+  border-radius: 24px;
+  border: 4px solid #854d0e;
+  box-shadow: 0 10px 26px rgba(133, 77, 14, 0.18);
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.fa-ladder-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 76px;
+  position: relative;
+  border-bottom: 8px solid #a16207;
+  box-shadow: inset 0 -3px 0 #ca8a04;
+}
+
+.fa-ladder-cell {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+  cursor: pointer;
+}
+
+.fa-ladder-rails {
+  position: absolute;
+  top: -10px;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  border-left: 5px solid #92400e;
+  border-right: 5px solid #92400e;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 11px,
+    #b45309 11px,
+    #b45309 15px
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fa-ladder-rails.rainbow-ladder {
+  border-left-color: #ec4899;
+  border-right-color: #8b5cf6;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 11px,
+    #facc15 11px,
+    #facc15 16px
+  );
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.45);
+}
+
+.fa-ladder-rails.locked-ladder {
+  opacity: 0.25;
+  border-style: dashed;
+}
+
+.fa-bouncy-shroom {
+  font-size: 2rem;
+  z-index: 2;
+  animation: faBounceGentle 1.6s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.fa-ladder-entity {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ==========================================================
+   MINI-GAME 3: GOBLIN DISGUISE PARTY (MEANINGFUL LETTERS)
+   ========================================================== */
+.fa-party-stage {
+  width: 100%;
+  max-width: 780px;
+  background: linear-gradient(180deg, #fef9c3 0%, #dcfce7 62%, #86efac 100%);
+  border-radius: 24px;
+  border: 3px solid #fde047;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.fa-party-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.fa-trapped-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 30px;
+  background: rgba(224, 242, 254, 0.9);
+  border: 3px dashed #38bdf8;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.fa-trapped-bubble.freed {
+  background: #fef9c3;
+  border-style: solid;
+  border-color: #eab308;
+  color: #854d0e;
+}
+
+.fa-party-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.fa-prop-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  border: 3px solid #e2e8f0;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  position: relative;
+}
+
+.fa-prop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.fa-prop-card.wiggle {
+  animation: faWiggle 0.45s ease;
+}
+
+.fa-prop-card.busted {
+  background: #f0fdf4;
+  border-color: #86efac;
+  opacity: 0.82;
+}
+
+.fa-prop-card.checked-ok {
+  border-color: #fbcfe8;
+  background: #fff1f2;
+}
+
+.fa-prop-visual {
+  position: relative;
+  width: 86px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fa-prop-emoji {
+  font-size: 3.1rem;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.fa-disguise-clues {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fa-prop-busted {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fa-busted-tag {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: #15803d;
+}
+
+/* ==========================================================
+   MINI-GAME 4: PEEK-A-BOO MEADOW (MEANINGFUL LETTERS)
+   ========================================================== */
+.fa-meadow-grid {
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+  padding: 16px;
+  border-radius: 24px;
+  border: 3px solid #86efac;
+}
+
+.fa-spot-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 20px;
+  border: 3px solid #cbd5e1;
+  padding: 10px 8px;
+  min-height: 126px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  position: relative;
+}
+
+.fa-spot-card:hover:not(.peeked) {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.fa-spot-card.shimmer-hint {
+  border-color: #facc15;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef08a 100%);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.65);
+  animation: faPulseGlow 1.3s infinite ease-in-out;
+}
+
+.fa-spot-card.peeked {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.fa-spot-emoji {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.fa-spot-reveal {
+  font-size: 2.1rem;
+  animation: faPopIn 0.3s ease;
+}
+
+.fa-spot-msg {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  text-align: center;
+}
+
+/* ==========================================================
+   MINI-GAME 5: LILY PAD RIVER CROSSING (NUMBER KEYS 1–6)
+   ========================================================== */
+.fa-river-scene {
+  width: 100%;
+  max-width: 820px;
+  background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+  border-radius: 24px;
+  border: 4px solid #7dd3fc;
+  padding: 14px 12px;
+  display: grid;
+  grid-template-columns: 82px repeat(3, 1fr) 86px repeat(3, 1fr) 82px;
+  align-items: center;
+  gap: 6px;
+  box-shadow: inset 0 6px 20px rgba(2, 132, 199, 0.3);
+  position: relative;
+}
+
+.fa-river-bank {
+  background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+  border-radius: 18px;
+  border: 3px solid #22c55e;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+}
+
+.fa-river-island {
+  background: linear-gradient(180deg, #fef08a 0%, #86efac 55%);
+  border-radius: 28px;
+  border: 3px solid #22c55e;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+}
+
+.fa-river-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  min-height: 230px;
+  gap: 10px;
+}
+
+.fa-lily-pad {
+  width: 66px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #86efac 0%, #22c55e 75%, #15803d 100%);
+  border: 3px solid #166534;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 5px 0 rgba(21, 128, 61, 0.45);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.fa-lily-pad.active-col {
+  box-shadow: 0 0 0 4px rgba(254, 240, 138, 0.7), 0 5px 0 rgba(21, 128, 61, 0.5);
+}
+
+.fa-lily-pad.current-pad {
+  background: radial-gradient(circle at 38% 35%, #fef08a 0%, #4ade80 80%);
+  transform: scale(1.06);
+}
+
+.fa-lily-pad.past-pad {
+  opacity: 0.65;
+}
+
+.fa-lily-pad.splash {
+  animation: faWiggle 0.4s ease;
+}
+
+.fa-pad-num {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: #ffffff;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================
+   MINI-GAME 6: FROZEN WATERFALL MELT (LETTERS + G-E-M)
+   ========================================================== */
+.fa-ice-scene {
+  width: 100%;
+  max-width: 760px;
+  background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #f0f9ff 100%);
+  border-radius: 24px;
+  border: 3px solid #38bdf8;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.fa-ice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.fa-ice-block {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.96) 0%, rgba(125, 211, 252, 0.85) 100%);
+  border: 3px solid #0284c7;
+  border-radius: 18px;
+  padding: 12px 8px;
+  min-height: 122px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.85), 0 6px 12px rgba(2, 132, 199, 0.16);
+  transition: transform 0.18s ease, opacity 0.25s ease;
+}
+
+.fa-ice-block:hover:not(.melted) {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.fa-ice-block.melted {
+  background: rgba(255, 255, 255, 0.72);
+  border-style: dashed;
+  border-color: #93c5fd;
+}
+
+.fa-ice-block.fairy-ready {
+  background: linear-gradient(135deg, #fef9c3 0%, #fbcfe8 100%);
+  border-color: #ec4899;
+  animation: faPulseGlow 1.4s infinite ease-in-out;
+}
+
+.fa-crystal-box {
+  background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
+  border: 4px solid #6366f1;
+  border-radius: 24px;
+  padding: 16px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 24px rgba(99, 102, 241, 0.2);
+}
+
+.fa-gem-runes {
+  display: flex;
+  gap: 14px;
+}
+
+.fa-rune-slot {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 3px solid #818cf8;
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 #6366f1;
+  cursor: pointer;
+}
+
+.fa-rune-slot.next-rune {
+  background: #fef08a;
+  border-color: #eab308;
+  box-shadow: 0 0 14px rgba(234, 179, 8, 0.6), 0 4px 0 #ca8a04;
+  transform: scale(1.1);
+}
+
+.fa-rune-slot.done-rune {
+  background: #22c55e;
+  color: #ffffff;
+  border-color: #15803d;
+  box-shadow: none;
+}
+
+/* ==========================================================
+   MINI-GAME 7: ENCHANTED FAIRY MATCH (NUMBER KEYS 1–8)
+   ========================================================== */
+.fa-match-wrap {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.fa-match-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.fa-match-card {
+  height: 112px;
+  border-radius: 20px;
+  border: 3px solid #c084fc;
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 6px 14px rgba(139, 92, 246, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.fa-match-card:hover:not(.matched) {
+  transform: translateY(-3px);
+}
+
+.fa-match-card.flipped,
+.fa-match-card.matched {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: #f472b6;
+}
+
+.fa-match-card.matched {
+  background: linear-gradient(180deg, #fefce8 0%, #dcfce7 100%);
+  border-color: #22c55e;
+  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.2);
+}
+
+.fa-match-card.hint-glow {
+  box-shadow: 0 0 0 4px #fde047, 0 0 18px #facc15;
+}
+
+.fa-card-num {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: #4c1d95;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+}
+
+.fa-card-face {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.fa-card-back-star {
+  font-size: 2rem;
+  opacity: 0.92;
+}
+
+/* ==========================================================
+   JACK FROST ICE CASTLE FINALE (ROYGBIV + SPACEBAR)
+   ========================================================== */
+.fa-boss-stage {
+  width: 100%;
+  max-width: 820px;
+  background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 42%, #bae6fd 100%);
+  border-radius: 24px;
+  border: 4px solid #38bdf8;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.8s ease, border-color 0.8s ease;
+}
+
+.fa-boss-stage.palace-won {
+  background: linear-gradient(180deg, #7dd3fc 0%, #fef9c3 55%, #bbf7d0 100%);
+  border-color: #f472b6;
+}
+
+.fa-boss-arena {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  min-height: 185px;
+}
+
+.fa-castle-svg {
+  width: 310px;
+  max-width: 60%;
+  height: auto;
+}
+
+.fa-jack-holder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.fa-jack-holder.hit-shake {
+  animation: faWiggle 0.45s ease;
+}
+
+.fa-jack-holder.blasted-off {
+  transform: translate(260px, -180px) rotate(540deg) scale(0.2);
+  opacity: 0;
+}
+
+.fa-jack-speech {
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  padding: 6px 12px;
+  border-radius: 16px;
+  border: 2.5px solid #38bdf8;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.fa-boss-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+}
+
+.fa-boss-beam.firing {
+  opacity: 1;
+  animation: faBeamFlash 0.55s ease-out;
+}
+
+.fa-boss-fairies {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  width: 100%;
+  z-index: 4;
+}
+
+.fa-boss-fairy-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 18px;
+  border: 3px solid var(--bf-color, #ec4899);
+  padding: 6px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.25s ease;
+}
+
+.fa-boss-fairy-card:hover:not(.fired) {
+  transform: translateY(-5px) scale(1.05);
+}
+
+.fa-boss-fairy-card.fired {
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 0.72;
+  transform: scale(0.95);
+}
+
+.fa-boss-fairy-card.shooting {
+  transform: translateY(-24px) scale(1.14);
+}
+
+.fa-boss-fairy-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: center;
+}
+
+/* Stage 2: Rainbow Charge Meter */
+.fa-rainbow-charge-box {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  border: 3px solid #f472b6;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.fa-charge-track {
+  width: 100%;
+  height: 24px;
+  background: #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #cbd5e1;
+}
+
+.fa-charge-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #6366f1, #a855f7);
+  transition: width 0.22s ease;
+}
+
+/* Victory Card */
+.fa-victory-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  border: 4px solid #facc15;
+  padding: 18px 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 12px 28px rgba(234, 179, 8, 0.25);
+  animation: faPopIn 0.4s ease;
+  z-index: 6;
+}
+
+.fa-victory-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: #7e22ce;
+}
+
+/* Level-Complete Overlay inside Stage */
+.fa-level-win-card {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 26px;
+  border: 4px solid var(--fa-accent, #ec4899);
+  padding: 20px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  animation: faPopIn 0.35s ease;
+  max-width: 480px;
+}
+
+.fa-win-art-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Animations */
+@keyframes faFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes faGemSparkle {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.08) rotate(3deg); }
+}
+
+@keyframes faPulseGlow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes faBounceGentle {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-5px) scaleY(1.08); }
+}
+
+@keyframes faWiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-6px) rotate(-5deg); }
+  50% { transform: translateX(6px) rotate(5deg); }
+  75% { transform: translateX(-4px) rotate(-3deg); }
+}
+
+@keyframes faPopIn {
+  0% { transform: scale(0.75); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes faBeamFlash {
+  0% { opacity: 0.95; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 720px) {
+  .fa-map-nodes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .fa-boss-fairies {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .fa-maze-cell {
+    width: 48px;
+    height: 48px;
+  }
+  .fa-meadow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fa-river-scene {
+    grid-template-columns: 54px repeat(3, 1fr) 56px repeat(3, 1fr) 54px;
+    gap: 3px;
+  }
+  .fa-lily-pad {
+    width: 46px;
+    height: 46px;
+  }
+}
